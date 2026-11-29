@@ -9,7 +9,7 @@
     },
     "devDependencies": {
         "@codecov/bundle-analyzer": "2.0.1",
-        "cspell": "10.5.2",
+        "cspell": "10.6.0",
         "oxfmt": "0.80.0",
         "tar": "8.0.2"
     },

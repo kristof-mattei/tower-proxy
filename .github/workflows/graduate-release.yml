@@ -45,7 +45,7 @@ jobs:
           # release/v0.0.3 -> v0.0.3
           echo "tag=${BRANCH#release/}" >> "${GITHUB_OUTPUT}"
 
-      # zizmor: ignore[artipacked] the tag steps below read from the remote, which needs the credential in .git/config
+      # zizmor: ignore[artipacked] `git ls-remote` and `git fetch` below use the persisted credential
       - name: Checkout
         uses: actions/checkout@v7.0.1
         with:

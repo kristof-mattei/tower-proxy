@@ -195,8 +195,8 @@ importers:
         specifier: 0.80.0
         version: 0.80.0
       tar:
-        specifier: 8.0.2
-        version: 8.0.2
+        specifier: 8.0.3
+        version: 8.0.3
 
 packages:
 
@@ -878,8 +878,8 @@ packages:
     resolution: {integrity: sha512-qpCAvRl9stuOHveKsn7HncJRvv501qIacKzQlO/+Lwxc9+0q2wLyv4Dfvt80/DPn2pqOBsJdDiogXGR9+OvwRw==}
     engines: {node: '>=8'}
 
-  tar@8.0.2:
-    resolution: {integrity: sha512-1keL/dBVXwzliTinVjILeV/qZ2K3NNVFpg4JM1h3REOUJFamSLZmzVbCJXS6mF91//NwSaCbQ0gqmNwzE+ExCA==}
+  tar@8.0.3:
+    resolution: {integrity: sha512-S+Gnl5H2+dD5DF7h4e6BOftgFcCqPv3rDRXCvhPLPeX7o2hnQ/aCax5bjdzRBb886xvBGR1vs+wHComyXbnRhQ==}
     engines: {node: '>=22'}
 
   tinyglobby@0.2.17:
@@ -1579,7 +1579,7 @@ snapshots:
     dependencies:
       has-flag: 4.0.0
 
-  tar@8.0.2: {}
+  tar@8.0.3: {}
 
   tinyglobby@0.2.17:
     dependencies:

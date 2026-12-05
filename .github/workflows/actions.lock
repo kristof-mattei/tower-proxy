@@ -87,7 +87,7 @@ workflows:
         - 'docker/setup-docker-action@v5.7.0'
         - 'oras-project/setup-oras@v2.0.4'
     '.github/workflows/rust.yml':
-        - 'actions-rs-plus/clippy-check@v2.8.0'
+        - 'actions-rs-plus/clippy-check@v2.8.1'
         - 'actions/checkout@v7.0.1'
         - 'codecov/codecov-action@v7.1.1'
         - 'dorny/paths-filter@v4.0.3'
@@ -107,9 +107,9 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'taiki-e/install-action@v2.90.14'
 dependencies:
-    'actions-rs-plus/clippy-check@v2.8.0':
-        ref: 'v2.8.0'
-        commit: 'sha1-9f56799f4aee8dcf331c3d157d853ff332e51245'
+    'actions-rs-plus/clippy-check@v2.8.1':
+        ref: 'v2.8.1'
+        commit: 'sha1-5d8ca47dc0a8ee2b2b9bb17c5a0a6615bc1972b0'
         owner_id: 105839649
         repo_id: 494174900
     'actions/attest@v4.2.2':

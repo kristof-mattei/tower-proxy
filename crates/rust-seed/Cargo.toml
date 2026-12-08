@@ -17,7 +17,7 @@ default = []
 
 [dependencies]
 color-eyre = "=0.6.5"
-mimalloc = "=0.1.52"
+mimalloc3 = "=0.1.62"
 
 [dev-dependencies]
 pretty_assertions = "=1.4.1"

@@ -5,7 +5,7 @@ use crate::build_env::get_build_env;
 mod build_env;
 
 #[global_allocator]
-static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
+static GLOBAL: mimalloc3::MiMalloc = mimalloc3::MiMalloc;
 
 fn foo() -> &'static str {
     "Foo"

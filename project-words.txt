@@ -45,7 +45,6 @@ replacen
 retag
 retagging
 retags
-rhysd
 rustdocflags
 rustflags
 samply
@@ -70,3 +69,4 @@ unseparated
 usernamehw
 vadimcn
 zizmor
+zizmor's

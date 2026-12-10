@@ -73,7 +73,7 @@ jobs:
             echo "changed=true" >> "${GITHUB_OUTPUT}"
           fi
 
-      - name: Regenerate changelog
+      - name: Build the changelog context
         if: steps.selection.outputs.changed == 'true'
         shell: bash
         env:
@@ -85,7 +85,20 @@ jobs:
           # The release commit has to overwrite the .cliffignore inherited from main, so the file is copied even when empty
           cp "${SELECTION_FILE}" .cliffignore
 
-          git-cliff --output CHANGELOG.md --tag "${TAG}"
+          git-cliff --context --tag "${TAG}" > "${RUNNER_TEMP}/changelog-context.json"
+
+      - name: Add PR numbers to the changelog
+        if: steps.selection.outputs.changed == 'true'
+        uses: $/.github/actions/add-pull-request-numbers
+        with:
+          context-file: ${{ runner.temp }}/changelog-context.json
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Regenerate changelog
+        if: steps.selection.outputs.changed == 'true'
+        shell: bash
+        run: |
+          git-cliff --from-context "${RUNNER_TEMP}/changelog-context.json" --output CHANGELOG.md
 
       - name: Rebuild release commit
         id: commit

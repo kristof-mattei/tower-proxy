@@ -19,13 +19,8 @@ runs:
         CONTEXT_FILE: ${{ inputs.context-file }}
         GH_TOKEN: ${{ inputs.token }}
       run: |
-        jq --raw-output '
-            [.[].commits[].id]
-            | range(0; length; 100) as $i
-            | .[$i:$i + 100]
-            | map("c\(.): object(oid: \"\(.)\") { ...pullRequest }")
-            | join(" ")
-          ' "${CONTEXT_FILE}" \
+        jq --raw-output '.[].commits[].id | "c\(.): object(oid: \"\(.)\") { ...pullRequest }"' "${CONTEXT_FILE}" \
+          | xargs --delimiter='\n' --max-args=100 --no-run-if-empty \
           | while read -r selections; do
               gh api graphql \
                 --raw-field owner="${GITHUB_REPOSITORY_OWNER}" \

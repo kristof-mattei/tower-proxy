@@ -59,7 +59,7 @@ async function layerAsset(layer) {
         await list({
             file: blobPath(layer.digest),
             strict: true,
-            onReadEntry: (entry) => {
+            onEntry: (entry) => {
                 entries += 1;
                 size += entry.size;
 

@@ -130,7 +130,7 @@ jobs:
 
           echo "file=${RUNNER_TEMP}/siblings.txt" >> "${GITHUB_OUTPUT}"
 
-      - name: Write .cliffignore and generate the changelog
+      - name: Write .cliffignore and build the changelog context
         shell: bash
         env:
           BRANCH: ${{ steps.release.outputs.branch }}
@@ -166,7 +166,18 @@ jobs:
           cat "${SUPERSEDED_FILE}" >> .cliffignore
           sort --unique --output .cliffignore .cliffignore
 
-          git-cliff --output CHANGELOG.md --tag "${VERSION}"
+          git-cliff --context --tag "${VERSION}" > "${RUNNER_TEMP}/changelog-context.json"
+
+      - name: Add PR numbers to the changelog
+        uses: $/.github/actions/add-pull-request-numbers
+        with:
+          context-file: ${{ runner.temp }}/changelog-context.json
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Generate the changelog
+        shell: bash
+        run: |
+          git-cliff --from-context "${RUNNER_TEMP}/changelog-context.json" --output CHANGELOG.md
 
       - name: Create release commit
         id: commit
@@ -177,6 +188,12 @@ jobs:
           headline: ${{ steps.release.outputs.commit_message }}
           files: CHANGELOG.md .cliffignore
           # GITHUB_TOKEN attributes the commit to github-actions[bot]
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Add PR numbers to the ballot
+        uses: $/.github/actions/add-pull-request-numbers
+        with:
+          context-file: ballot-context.json
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Render the ballot

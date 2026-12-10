@@ -42,7 +42,8 @@ jobs:
       packages: read # pull the commit's image from ghcr.io
     needs:
       - repo-has-container
-    if: fromJSON(needs.repo-has-container.outputs.has_container) == true
+    if: |
+      fromJSON(needs.repo-has-container.outputs.has_container) == true
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1

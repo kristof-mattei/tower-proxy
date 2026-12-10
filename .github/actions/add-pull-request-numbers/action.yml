@@ -21,30 +21,23 @@ runs:
       run: |
         jq --raw-output '
             [.[].commits[].id]
-            | unique
             | range(0; length; 100) as $i
             | .[$i:$i + 100]
-            | map("c\(.): object(oid: \"\(.)\") { ... on Commit { associatedPullRequests(first: 10) { nodes { number baseRefName merged mergedAt } } } }")
+            | map("c\(.): object(oid: \"\(.)\") { ...pullRequest }")
             | join(" ")
           ' "${CONTEXT_FILE}" \
           | while read -r selections; do
               gh api graphql \
                 --raw-field owner="${GITHUB_REPOSITORY_OWNER}" \
                 --raw-field name="${GITHUB_REPOSITORY#*/}" \
-                --raw-field query="query(\$owner: String!, \$name: String!) { repository(owner: \$owner, name: \$name) { defaultBranchRef { name } ${selections} } }" \
-                --jq '
-                  .data.repository
-                  | .defaultBranchRef.name as $base
-                  | del(.defaultBranchRef)
-                  | map_values([.associatedPullRequests.nodes[]? | select(.merged and .baseRefName == $base)] | min_by(.mergedAt) | .number)
-                  | with_entries(select(.value != null) | .key |= .[1:])
-                '
-            done \
-          | jq --slurp 'add // {}' > "${RUNNER_TEMP}/pr-numbers.json"
+                --raw-field query="query(\$owner: String!, \$name: String!) { repository(owner: \$owner, name: \$name) { ${selections} } } fragment pullRequest on Commit { oid associatedPullRequests(first: 1) { nodes { number } } }" \
+                --jq '.data.repository[] | {(.oid): .associatedPullRequests.nodes[0].number}'
+            done > "${RUNNER_TEMP}/pr-numbers.json"
 
         jq --slurpfile prs "${RUNNER_TEMP}/pr-numbers.json" '
-            map(.commits |= map(
-              $prs[0][.id] as $pr_number
+            ($prs | add) as $pr_numbers
+            | map(.commits |= map(
+              $pr_numbers[.id] as $pr_number
               | if $pr_number != null and .remote != null then .remote.pr_number = $pr_number else . end
             ))
           ' "${CONTEXT_FILE}" > "${RUNNER_TEMP}/pr-numbers-context.json"

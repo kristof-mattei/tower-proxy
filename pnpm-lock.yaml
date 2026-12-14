@@ -628,16 +628,16 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@streetsidesoftware/auto-resolve-map@1.0.0':
-    resolution: {integrity: sha512-Qwc4Ep06Rh0pFLv4h6vGZUkUAnpw89IQc4a3MDr0meaaT2J8jLN+D+gv2zQZJAuHl22wNg8cp9gGmpk1NhFm0w==}
+  '@streetsidesoftware/auto-resolve-map@1.0.1':
+    resolution: {integrity: sha512-4MYCw4F+xdLJgBaPYQ8fxbCqwZpjUBPVJbXvLw9b9HNkcuTV3JmoajsYibKgvP92RKqjXUtqwF5tIfK9oRMuEg==}
     engines: {node: '>=22.18.0'}
 
   '@streetsidesoftware/unindent@1.0.1':
     resolution: {integrity: sha512-ZXfg7MT3AT9ZOq/hgzbqNc01zVPG+PFkr+kbB2OHlMcNrtvK10ZPkNgy38MqTErjNeajh4VG1sSSv5zIyjOXxg==}
     engines: {node: '>=22.18.0'}
 
-  acorn@8.19.0:
-    resolution: {integrity: sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw==}
+  acorn@8.19.2:
+    resolution: {integrity: sha512-UlXz1bm+5jr58+6wbIbp2doUeFW8j+aQzLQjdP5o3jymYJ4GzQcYgqEKrMXG+4GSaQ3UB6pF6TmtxQwLmLq6gA==}
     engines: {node: '>=0.4.0'}
     hasBin: true
 
@@ -759,8 +759,8 @@ packages:
     engines: {node: '>=4'}
     hasBin: true
 
-  fast-equals@6.4.3:
-    resolution: {integrity: sha512-dn8YBkGiKgFpSyBywebzp7gOG/gTOTTxuFVTyaTM8QtDwUimT/vB5CIOhXYO7abvEXQ5yUAInd79VT7XFNcpcw==}
+  fast-equals@6.4.4:
+    resolution: {integrity: sha512-/vnng5tjhhCKynETvbDGPQi8hYr1owoZLZZTjQ9+xnTKC55Fhz1MQBo79O4vyaFI3kR8AfkN1BpLpGq8LGPkkQ==}
     engines: {node: '>=6.0.0'}
 
   fdir@6.5.0:
@@ -818,8 +818,8 @@ packages:
     resolution: {integrity: sha512-4SrR7AdnY11LHfDKTZY1u6Ga3RuxZdl3YKWWShO5iyuG5h8QS4GD2tOb04peBJ5I7pXbR+CGBNEhTcwK+FzN3g==}
     engines: {node: '>=20'}
 
-  json-with-bigint@3.5.13:
-    resolution: {integrity: sha512-kNq8c0VHwiWTX8JjrEWtav+XbzVp4Du/Oiv5gYoz43fU9f42FNi8JXpNnqC+FHfu54VSxsfrJ+1ObKcQ2r5DGQ==}
+  json-with-bigint@3.5.14:
+    resolution: {integrity: sha512-YHTBLquz1HDrXAtwArbu3f7WYHrjFfvOzGUppIyOEBIK1hwku+GrCIqHMY42KYZhaJefCPvmSSRLG13/544V/w==}
 
   micromatch@4.0.8:
     resolution: {integrity: sha512-PXwfBhYu0hBCPw8Dn0E+WDYb7af3dSLVWKi3HGv84IdF4TyFoC0ysxFd0Goxw7nSv4T/PzEJQxsYsEiFCKo2BA==}
@@ -1210,7 +1210,7 @@ snapshots:
 
   '@cspell/filetypes@10.7.0':
     dependencies:
-      '@streetsidesoftware/auto-resolve-map': 1.0.0
+      '@streetsidesoftware/auto-resolve-map': 1.0.1
 
   '@cspell/rpc@10.7.0': {}
 
@@ -1263,7 +1263,7 @@ snapshots:
       '@octokit/request-error': 7.1.2
       '@octokit/types': 18.0.0
       content-type: 3.1.1
-      json-with-bigint: 3.5.13
+      json-with-bigint: 3.5.14
       universal-user-agent: 7.0.3
 
   '@octokit/types@16.0.0':
@@ -1331,11 +1331,11 @@ snapshots:
   '@oxfmt/binding-win32-x64-msvc@0.82.0':
     optional: true
 
-  '@streetsidesoftware/auto-resolve-map@1.0.0': {}
+  '@streetsidesoftware/auto-resolve-map@1.0.1': {}
 
   '@streetsidesoftware/unindent@1.0.1': {}
 
-  acorn@8.19.0: {}
+  acorn@8.19.2: {}
 
   ansi-regex@5.0.1: {}
 
@@ -1399,9 +1399,9 @@ snapshots:
       '@cspell/cspell-performance-monitor': 10.7.0
       '@cspell/cspell-pipe': 10.7.0
       '@cspell/cspell-types': 10.7.0
-      '@streetsidesoftware/auto-resolve-map': 1.0.0
+      '@streetsidesoftware/auto-resolve-map': 1.0.1
       cspell-trie-lib: 10.7.0(@cspell/cspell-types@10.7.0)
-      fast-equals: 6.4.3
+      fast-equals: 6.4.4
 
   cspell-gitignore@10.7.0:
     dependencies:
@@ -1435,7 +1435,7 @@ snapshots:
       '@cspell/filetypes': 10.7.0
       '@cspell/rpc': 10.7.0
       '@cspell/url': 10.7.0
-      '@streetsidesoftware/auto-resolve-map': 1.0.0
+      '@streetsidesoftware/auto-resolve-map': 1.0.1
       cspell-config-lib: 10.7.0
       cspell-dictionary: 10.7.0
       cspell-glob: 10.7.0
@@ -1488,7 +1488,7 @@ snapshots:
 
   esprima@4.0.1: {}
 
-  fast-equals@6.4.3: {}
+  fast-equals@6.4.4: {}
 
   fdir@6.5.0(picomatch@4.0.7):
     optionalDependencies:
@@ -1522,7 +1522,7 @@ snapshots:
 
   is-safe-filename@0.1.1: {}
 
-  json-with-bigint@3.5.13: {}
+  json-with-bigint@3.5.14: {}
 
   micromatch@4.0.8:
     dependencies:
@@ -1600,7 +1600,7 @@ snapshots:
 
   unplugin@1.16.1:
     dependencies:
-      acorn: 8.19.0
+      acorn: 8.19.2
       webpack-virtual-modules: 0.6.2
 
   vscode-languageserver-textdocument@1.0.16: {}

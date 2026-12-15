@@ -21,7 +21,7 @@
     doc = "Includes helper functions to build [`Client`]s, and some re-exports from [`hyper_util::client::legacy`], [`hyper_tls`], or [`hyper_rustls`]."
 )]
 //!
-#[cfg(any(feature = "rustls-ring", feature = "rustls-aws-lc"))]
+#[cfg(feature = "__rustls")]
 use std::sync::Arc;
 
 use hyper::body::Body as HttpBody;
@@ -38,7 +38,9 @@ use hyper_util::client::legacy::connect::Connect;
 pub use hyper_util::client::legacy::connect::HttpConnector;
 pub use hyper_util::client::legacy::{Builder, Client};
 #[cfg(any(feature = "rustls-ring", feature = "rustls-aws-lc"))]
-use rustls::crypto::{self, CryptoProvider};
+use rustls::crypto;
+#[cfg(feature = "__rustls")]
+use rustls::crypto::CryptoProvider;
 
 /// Default [`Builder`].
 #[must_use]
@@ -90,9 +92,10 @@ where
 /// - if [`CryptoProvider::get_default()`](rustls::crypto::CryptoProvider::get_default()) returns a
 ///   provider, then use that provider;
 /// - otherwise, if the feature `rustls-aws-lc` is enabled, then use
-///   [`rustls::crypto::aws_lc_rs::default_provider()`];
+///   `rustls::crypto::aws_lc_rs::default_provider()`;
 /// - otherwise, if the feature `rustls-ring` is enabled, then use
-///   [`rustls::crypto::ring::default_provider()`].
+///   `rustls::crypto::ring::default_provider()`;
+/// - otherwise, `rustls_default()` panics.
 ///
 /// 2. Cert roots
 ///
@@ -119,6 +122,8 @@ where
 ///
 /// # Panics
 ///
+/// - Panics if [`CryptoProvider::get_default()`](rustls::crypto::CryptoProvider::get_default())
+///   returns `None`, and `rustls-aws-lc` and `rustls-ring` are disabled.
 /// - Panics if the crypto provider does not support the safe default protocol versions of `rustls`.
 /// - Panics if `rustls-native-roots` is enabled, `rustls-webpki-roots` is disabled, and the platform
 ///   has no native root CA certificates.
@@ -130,29 +135,19 @@ where
     B: HttpBody + Send,
     B::Data: Send,
 {
-    #[cfg(any(feature = "rustls-ring", feature = "rustls-aws-lc"))]
     let provider = CryptoProvider::get_default()
-        .map_or_else(|| Arc::new(feature_crypto_provider()), Arc::clone);
+        .map_or_else(|| Arc::new(fallback_crypto_provider()), Arc::clone);
 
     let conn = hyper_rustls::HttpsConnectorBuilder::new();
-    #[cfg(all(
-        any(feature = "rustls-ring", feature = "rustls-aws-lc"),
-        feature = "rustls-webpki-roots"
-    ))]
+    #[cfg(feature = "rustls-webpki-roots")]
     let conn = conn
         .with_provider_and_webpki_roots(provider)
         .expect("cannot build the TLS config with webpki roots");
-    #[cfg(all(
-        any(feature = "rustls-ring", feature = "rustls-aws-lc"),
-        all(not(feature = "rustls-webpki-roots"), feature = "rustls-native-roots")
-    ))]
+    #[cfg(all(not(feature = "rustls-webpki-roots"), feature = "rustls-native-roots"))]
     let conn = conn
         .with_provider_and_native_roots(provider)
         .expect("cannot build the TLS config with native roots");
-    #[cfg(all(
-        any(feature = "rustls-ring", feature = "rustls-aws-lc"),
-        any(feature = "rustls-webpki-roots", feature = "rustls-native-roots")
-    ))]
+    #[cfg(any(feature = "rustls-webpki-roots", feature = "rustls-native-roots"))]
     let conn = conn.https_only();
     #[cfg(feature = "http1")]
     let conn = conn.enable_http1();
@@ -162,7 +157,7 @@ where
 }
 
 #[cfg(feature = "rustls-aws-lc")]
-fn feature_crypto_provider() -> CryptoProvider {
+fn fallback_crypto_provider() -> CryptoProvider {
     crypto::aws_lc_rs::default_provider()
 }
 
@@ -171,8 +166,18 @@ fn feature_crypto_provider() -> CryptoProvider {
     deprecated,
     reason = "the ring provider is necessary for the `rustls-ring` feature"
 )]
-fn feature_crypto_provider() -> CryptoProvider {
+fn fallback_crypto_provider() -> CryptoProvider {
     crypto::ring::default_provider()
+}
+
+#[cfg(all(
+    feature = "__rustls",
+    not(any(feature = "rustls-ring", feature = "rustls-aws-lc"))
+))]
+fn fallback_crypto_provider() -> CryptoProvider {
+    panic!(
+        "`CryptoProvider::get_default()` returned `None`: call `CryptoProvider::install_default()` before `rustls_default()`, for example `rustls::crypto::aws_lc_rs::default_provider().install_default().unwrap()`, or enable the `rustls-aws-lc` or `rustls-ring` feature"
+    );
 }
 
 /// Default builder and given connector.

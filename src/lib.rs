@@ -140,6 +140,10 @@
 //! - `rustls`: alias to `rustls-webpki-roots`
 //! - `rustls-webpki-roots`: uses the `hyper-rustls` crate, with the feature `webpki-roots`
 //! - `rustls-native-roots`: uses the `hyper-rustls` crate, with the feature `rustls-native-certs`
+//! - `rustls-aws-lc`: uses `rustls::crypto::aws_lc_rs::default_provider()` if
+//!   `rustls::crypto::CryptoProvider::get_default()` returns `None`
+//! - `rustls-ring`: uses `rustls::crypto::ring::default_provider()` if
+//!   `rustls::crypto::CryptoProvider::get_default()` returns `None` and `rustls-aws-lc` is disabled
 //! - `rustls-http2`: `http2` plus `rustls`, and `rustls/http2` is enabled
 
 #![cfg_attr(
@@ -148,6 +152,9 @@
 )]
 //! You must turn on either `http1`or `http2`. You cannot use the services if, for example, only
 //! the `https` feature is on.
+//!
+//! Without `rustls-aws-lc` and `rustls-ring`, call `rustls::crypto::CryptoProvider::install_default()`
+//! before `client::rustls_default()`.
 //!
 //! Through this document, we use `rustls` to mean *any* of `rustls*` features unless otherwise
 //! specified.

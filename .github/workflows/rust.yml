@@ -303,6 +303,13 @@ jobs:
         with:
           args: --no-default-features --features=http1,axum,rustls-native-roots,rustls-ring --all-targets --locked --workspace
 
+      - name: Run Clippy for GitHub Actions report (rustls webpki roots, no crypto backend)
+        if: |
+          !cancelled()
+        uses: actions-rs-plus/clippy-check@v2.8.1
+        with:
+          args: --no-default-features --features=http1,rustls-webpki-roots --all-targets --locked --workspace
+
   cargo-msrv:
     name: Cargo MSRV
     runs-on: ubuntu-26.04

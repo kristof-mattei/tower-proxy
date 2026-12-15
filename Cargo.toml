@@ -23,10 +23,10 @@ rustls = ["rustls-webpki-roots"]
 rustls-http2 = ["http2", "rustls", "hyper-rustls/http2"]
 rustls-native-roots = ["__rustls", "hyper-rustls/rustls-native-certs"]
 rustls-webpki-roots = ["__rustls", "hyper-rustls/webpki-roots"]
-rustls-ring = ["__rustls", "hyper-rustls/ring"]
-rustls-aws-lc = ["__rustls", "hyper-rustls/aws-lc-rs"]
+rustls-ring = ["__rustls", "hyper-rustls/ring", "rustls/ring"]
+rustls-aws-lc = ["__rustls", "hyper-rustls/aws-lc-rs", "rustls/aws_lc_rs"]
 
-__rustls = ["hyper-rustls"]
+__rustls = ["hyper-rustls", "dep:rustls"]
 
 [dependencies]
 axum = { version = "0.8.6", optional = true }
@@ -45,6 +45,7 @@ hyper-util = { version = "0.1.17", features = [
     "tokio",
 ] }
 regex = "1.12.2"
+rustls = { version = "0.23.48", default-features = false, optional = true }
 tower-service = "0.3.3"
 tracing = "0.1.41"
 

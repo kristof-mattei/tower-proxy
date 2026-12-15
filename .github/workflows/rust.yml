@@ -281,6 +281,28 @@ jobs:
         with:
           args: ${{ env.CARGO_FEATURES }} --all-targets --locked --workspace
 
+      # the steps below run clippy on `cfg` branches that are not in the `--all-features` build
+      - name: Run Clippy for GitHub Actions report (default features)
+        if: |
+          !cancelled()
+        uses: actions-rs-plus/clippy-check@v2.8.1
+        with:
+          args: --all-targets --locked --workspace
+
+      - name: Run Clippy for GitHub Actions report (nativetls)
+        if: |
+          !cancelled()
+        uses: actions-rs-plus/clippy-check@v2.8.1
+        with:
+          args: --no-default-features --features=http1,nativetls --all-targets --locked --workspace
+
+      - name: Run Clippy for GitHub Actions report (rustls native roots, ring)
+        if: |
+          !cancelled()
+        uses: actions-rs-plus/clippy-check@v2.8.1
+        with:
+          args: --no-default-features --features=http1,axum,rustls-native-roots,rustls-ring --all-targets --locked --workspace
+
   cargo-msrv:
     name: Cargo MSRV
     runs-on: ubuntu-26.04

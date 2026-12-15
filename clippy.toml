@@ -6,6 +6,10 @@ absolute-paths-allowed-crates = [
     "std",
     "tokio",
 ]
+await-holding-invalid-types = [
+    { path = "tracing::span::Entered", reason = "spans must be entered and exited on the same thread, entered guards should not be held across '.await' points" },
+    { path = "tracing::span::EnteredSpan", reason = "spans must be entered and exited on the same thread, entered guards should not be held across '.await' points" },
+]
 disallowed-macros = [
     { path = "std::assert_ne", reason = "use `pretty_assertions::assert_ne` instead" },
     { path = "std::assert_eq", reason = "use `pretty_assertions::assert_eq` instead" },

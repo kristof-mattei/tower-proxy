@@ -140,10 +140,10 @@
 //! - `rustls`: alias to `rustls-webpki-roots`
 //! - `rustls-webpki-roots`: uses the `hyper-rustls` crate, with the feature `webpki-roots`
 //! - `rustls-native-roots`: uses the `hyper-rustls` crate, with the feature `rustls-native-certs`
-//! - `rustls-aws-lc`: uses `rustls::crypto::aws_lc_rs::default_provider()` if
-//!   `rustls::crypto::CryptoProvider::get_default()` returns `None`
-//! - `rustls-ring`: uses `rustls::crypto::ring::default_provider()` if
-//!   `rustls::crypto::CryptoProvider::get_default()` returns `None` and `rustls-aws-lc` is disabled
+//! - `rustls-aws-lc`: uses [`rustls::crypto::aws_lc_rs::default_provider()`][aws-lc-rs-provider] if
+//!   [`rustls::crypto::CryptoProvider::get_default()`][get-default] returns `None`
+//! - `rustls-ring`: uses [`rustls::crypto::ring::default_provider()`][ring-provider] if
+//!   [`rustls::crypto::CryptoProvider::get_default()`][get-default] returns `None` and `rustls-aws-lc` is disabled
 //! - `rustls-http2`: `http2` plus `rustls`, and `rustls/http2` is enabled
 
 #![cfg_attr(
@@ -153,11 +153,52 @@
 //! You must turn on either `http1`or `http2`. You cannot use the services if, for example, only
 //! the `https` feature is on.
 //!
-//! Without `rustls-aws-lc` and `rustls-ring`, call `rustls::crypto::CryptoProvider::install_default()`
-//! before `client::rustls_default()`.
+//! Without `rustls-aws-lc` and `rustls-ring`, call [`rustls::crypto::CryptoProvider::install_default()`][install-default]
+//! before [`client::rustls_default()`][rustls-default].
 //!
 //! Through this document, we use `rustls` to mean *any* of `rustls*` features unless otherwise
 //! specified.
+//!
+#![cfg_attr(
+    feature = "rustls-aws-lc",
+    doc = "[aws-lc-rs-provider]: rustls::crypto::aws_lc_rs::default_provider"
+)]
+#![cfg_attr(
+    not(feature = "rustls-aws-lc"),
+    doc = "[aws-lc-rs-provider]: https://docs.rs/rustls/0.23/rustls/crypto/aws_lc_rs/fn.default_provider.html"
+)]
+#![cfg_attr(
+    feature = "rustls-ring",
+    doc = "[ring-provider]: rustls::crypto::ring::default_provider"
+)]
+#![cfg_attr(
+    not(feature = "rustls-ring"),
+    doc = "[ring-provider]: https://docs.rs/rustls/0.23/rustls/crypto/ring/fn.default_provider.html"
+)]
+#![cfg_attr(
+    feature = "__rustls",
+    doc = "[get-default]: rustls::crypto::CryptoProvider::get_default"
+)]
+#![cfg_attr(
+    not(feature = "__rustls"),
+    doc = "[get-default]: https://docs.rs/rustls/0.23/rustls/crypto/struct.CryptoProvider.html#method.get_default"
+)]
+#![cfg_attr(
+    feature = "__rustls",
+    doc = "[install-default]: rustls::crypto::CryptoProvider::install_default"
+)]
+#![cfg_attr(
+    not(feature = "__rustls"),
+    doc = "[install-default]: https://docs.rs/rustls/0.23/rustls/crypto/struct.CryptoProvider.html#method.install_default"
+)]
+#![cfg_attr(
+    all(any(feature = "http1", feature = "http2"), feature = "__rustls"),
+    doc = "[rustls-default]: client::rustls_default"
+)]
+#![cfg_attr(
+    not(all(any(feature = "http1", feature = "http2"), feature = "__rustls")),
+    doc = concat!("[rustls-default]: https://docs.rs/tower-proxy/", env!("CARGO_PKG_VERSION"), "/tower_proxy/client/fn.rustls_default.html")
+)]
 
 mod error;
 pub use error::ProxyError;

@@ -21,6 +21,9 @@
     doc = "Includes helper functions to build [`Client`]s, and some re-exports from [`hyper_util::client::legacy`], [`hyper_tls`], or [`hyper_rustls`]."
 )]
 //!
+#[cfg(any(feature = "rustls-ring", feature = "rustls-aws-lc"))]
+use std::sync::Arc;
+
 use hyper::body::Body as HttpBody;
 #[cfg(feature = "__rustls")]
 #[cfg_attr(docsrs, doc(cfg(feature = "rustls")))]
@@ -34,6 +37,8 @@ pub use hyper_tls::HttpsConnector as NativeTlsConnector;
 use hyper_util::client::legacy::connect::Connect;
 pub use hyper_util::client::legacy::connect::HttpConnector;
 pub use hyper_util::client::legacy::{Builder, Client};
+#[cfg(any(feature = "rustls-ring", feature = "rustls-aws-lc"))]
+use rustls::crypto::{self, CryptoProvider};
 
 /// Default [`Builder`].
 #[must_use]
@@ -80,21 +85,30 @@ where
 ///
 /// The config is determined as follows. I think the cert root is similar to the `reqwest` crate.
 ///
-/// 1. Cert roots
+/// 1. Crypto provider
+///
+/// - if [`CryptoProvider::get_default()`](rustls::crypto::CryptoProvider::get_default()) returns a
+///   provider, then use that provider;
+/// - otherwise, if the feature `rustls-aws-lc` is enabled, then use
+///   [`rustls::crypto::aws_lc_rs::default_provider()`];
+/// - otherwise, if the feature `rustls-ring` is enabled, then use
+///   [`rustls::crypto::ring::default_provider()`].
+///
+/// 2. Cert roots
 ///
 /// - if the feature `rustls-webpki-roots` is enabled, then use
-///   [`HttpsConnectorBuilder::with_webpki_roots()`](hyper_rustls::HttpsConnectorBuilder::with_webpki_roots());
+///   [`HttpsConnectorBuilder::with_provider_and_webpki_roots()`](hyper_rustls::HttpsConnectorBuilder::with_provider_and_webpki_roots());
 /// - if `rustls-webpki-roots` is disabled and `rustls-native-roots` enabled, then
-///   [`HttpsConnectorBuilder::with_native_roots()`](hyper_rustls::HttpsConnectorBuilder::with_native_roots());
+///   [`HttpsConnectorBuilder::with_provider_and_native_roots()`](hyper_rustls::HttpsConnectorBuilder::with_provider_and_native_roots());
 /// - otherwise compilation fails.
 ///
 /// The feature `rustls` is equivalent to `rustls-webpki-roots`.
 ///
-/// 2. Scheme
+/// 3. Scheme
 ///
 /// HTTPS only.
 ///
-/// 3. HTTP version
+/// 4. HTTP version
 ///
 /// - if the feature `http1` is enabled, then call
 ///   [`HttpsConnectorBuilder::enable_http1()`](hyper_rustls::HttpsConnectorBuilder::enable_http1());
@@ -103,6 +117,11 @@ where
 ///
 /// This is not exclusive: if both features are enabled, then both methods are called.
 ///
+/// # Panics
+///
+/// - Panics if the crypto provider does not support the safe default protocol versions of `rustls`.
+/// - Panics if `rustls-native-roots` is enabled, `rustls-webpki-roots` is disabled, and the platform
+///   has no native root CA certificates.
 #[cfg(feature = "__rustls")]
 #[cfg_attr(docsrs, doc(cfg(feature = "rustls")))]
 #[must_use]
@@ -111,19 +130,25 @@ where
     B: HttpBody + Send,
     B::Data: Send,
 {
+    #[cfg(any(feature = "rustls-ring", feature = "rustls-aws-lc"))]
+    let provider = CryptoProvider::get_default()
+        .map_or_else(|| Arc::new(feature_crypto_provider()), Arc::clone);
+
     let conn = hyper_rustls::HttpsConnectorBuilder::new();
     #[cfg(all(
         any(feature = "rustls-ring", feature = "rustls-aws-lc"),
         feature = "rustls-webpki-roots"
     ))]
-    let conn = conn.with_webpki_roots();
+    let conn = conn
+        .with_provider_and_webpki_roots(provider)
+        .expect("cannot build the TLS config with webpki roots");
     #[cfg(all(
         any(feature = "rustls-ring", feature = "rustls-aws-lc"),
         all(not(feature = "rustls-webpki-roots"), feature = "rustls-native-roots")
     ))]
     let conn = conn
-        .with_native_roots()
-        .expect("no native root CA certificates found");
+        .with_provider_and_native_roots(provider)
+        .expect("cannot build the TLS config with native roots");
     #[cfg(all(
         any(feature = "rustls-ring", feature = "rustls-aws-lc"),
         any(feature = "rustls-webpki-roots", feature = "rustls-native-roots")
@@ -134,6 +159,20 @@ where
     #[cfg(feature = "rustls-http2")]
     let conn = conn.enable_http2();
     Builder::new(hyper_util::rt::TokioExecutor::new()).build(conn.build())
+}
+
+#[cfg(feature = "rustls-aws-lc")]
+fn feature_crypto_provider() -> CryptoProvider {
+    crypto::aws_lc_rs::default_provider()
+}
+
+#[cfg(all(feature = "rustls-ring", not(feature = "rustls-aws-lc")))]
+#[expect(
+    deprecated,
+    reason = "the ring provider is necessary for the `rustls-ring` feature"
+)]
+fn feature_crypto_provider() -> CryptoProvider {
+    crypto::ring::default_provider()
 }
 
 /// Default builder and given connector.

@@ -85,7 +85,7 @@ jobs:
           fi
 
       - name: Set up Docker
-        uses: docker/setup-docker-action@v5.7.0
+        uses: docker/setup-docker-action@v5.8.0
         with:
           daemon-config: |
             {

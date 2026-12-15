@@ -92,9 +92,9 @@ where
 /// - if [`CryptoProvider::get_default()`](rustls::crypto::CryptoProvider::get_default()) returns a
 ///   provider, then use that provider;
 /// - otherwise, if the feature `rustls-aws-lc` is enabled, then use
-///   `rustls::crypto::aws_lc_rs::default_provider()`;
+///   [`rustls::crypto::aws_lc_rs::default_provider()`][aws-lc-rs-provider];
 /// - otherwise, if the feature `rustls-ring` is enabled, then use
-///   `rustls::crypto::ring::default_provider()`;
+///   [`rustls::crypto::ring::default_provider()`][ring-provider];
 /// - otherwise, `rustls_default()` panics.
 ///
 /// 2. Cert roots
@@ -127,6 +127,23 @@ where
 /// - Panics if the crypto provider does not support the safe default protocol versions of `rustls`.
 /// - Panics if `rustls-native-roots` is enabled, `rustls-webpki-roots` is disabled, and the platform
 ///   has no native root CA certificates.
+///
+#[cfg_attr(
+    feature = "rustls-aws-lc",
+    doc = "[aws-lc-rs-provider]: rustls::crypto::aws_lc_rs::default_provider"
+)]
+#[cfg_attr(
+    not(feature = "rustls-aws-lc"),
+    doc = "[aws-lc-rs-provider]: https://docs.rs/rustls/0.23/rustls/crypto/aws_lc_rs/fn.default_provider.html"
+)]
+#[cfg_attr(
+    feature = "rustls-ring",
+    doc = "[ring-provider]: rustls::crypto::ring::default_provider"
+)]
+#[cfg_attr(
+    not(feature = "rustls-ring"),
+    doc = "[ring-provider]: https://docs.rs/rustls/0.23/rustls/crypto/ring/fn.default_provider.html"
+)]
 #[cfg(feature = "__rustls")]
 #[cfg_attr(docsrs, doc(cfg(feature = "rustls")))]
 #[must_use]

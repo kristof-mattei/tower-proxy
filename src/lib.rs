@@ -142,7 +142,8 @@
 //! - `rustls-native-roots`: uses the `hyper-rustls` crate, with the feature `rustls-native-certs`
 //! - `rustls-aws-lc`: uses [`rustls::crypto::aws_lc_rs::default_provider()`][aws-lc-rs-provider] if
 //!   [`rustls::crypto::CryptoProvider::get_default()`][get-default] returns `None`
-//! - `rustls-ring`: uses [`rustls::crypto::ring::default_provider()`][ring-provider] if
+//! - `rustls-ring` (deprecated, see [Deprecation of `rustls-ring`](#deprecation-of-rustls-ring)): uses
+//!   [`rustls::crypto::ring::default_provider()`][ring-provider] if
 //!   [`rustls::crypto::CryptoProvider::get_default()`][get-default] returns `None` and `rustls-aws-lc` is disabled
 //! - `rustls-http2`: `http2` plus `rustls`, and `rustls/http2` is enabled
 
@@ -158,6 +159,43 @@
 //!
 //! Through this document, we use `rustls` to mean *any* of `rustls*` features unless otherwise
 //! specified.
+//!
+//! # Deprecation of `rustls-ring`
+//!
+//! [`ring::default_provider()`][ring-provider] is deprecated since `rustls` 0.23.48: "no support for post-quantum algorithms".
+//! With `rustls-ring`, [`client::rustls_default()`][rustls-default] can call `ring::default_provider()`, and you get no deprecation warning.
+//!
+//! <div class="warning">
+//!
+//! [rustls/rustls#3499](https://github.com/rustls/rustls/pull/3499) removed the ring provider from the `main` branch of `rustls`.
+//! We will remove `rustls-ring` in the first `tower-proxy` release with `rustls` 0.24.
+//!
+//! </div>
+//!
+//! To continue to use *ring*:
+//!
+//! 1. Remove `rustls-ring` from the features of `tower-proxy`.
+//! 2. Enable the `ring` feature of your own `rustls` dependency.
+//! 3. Install the ring provider one time, before the first call to [`client::rustls_default()`][rustls-default].
+//!
+//! ```toml
+//! [dependencies]
+//! rustls = { version = "0.23", default-features = false, features = ["ring"] }
+//! tower-proxy = { version = "0.11.1", features = ["rustls"] }
+//! ```
+//!
+#![cfg_attr(feature = "rustls-ring", doc = "```")]
+#![cfg_attr(not(feature = "rustls-ring"), doc = "```ignore")]
+//! #[expect(deprecated, reason = "the ring provider is deprecated since `rustls` 0.23.48")]
+//! let provider = rustls::crypto::ring::default_provider();
+//! provider
+//!     .install_default()
+//!     .expect("another crypto provider is already installed");
+//!
+//! let _client: tower_proxy::client::Client<_, String> = tower_proxy::client::rustls_default();
+//! ```
+//!
+//! Otherwise, enable `rustls-aws-lc`.
 //!
 #![cfg_attr(
     feature = "rustls-aws-lc",

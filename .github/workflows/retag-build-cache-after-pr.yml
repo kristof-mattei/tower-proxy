@@ -8,7 +8,7 @@ on:
       - main
 
   # the push event, not `pull_request_target`, so the run shows up on main in the UI
-  # a push event does not identify the incoming PR, but the incoming PR's image holds its PR number, and this workflow retags that PR's `buildcache-pr-{pr_number}-...` images
+  # a push event does not identify the incoming PR, but the incoming PR's image contains its PR number, and this workflow retags that PR's `buildcache-pr-{pr_number}-...` images
 
 concurrency:
   group: "${{ github.workflow }}"

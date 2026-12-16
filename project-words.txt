@@ -10,6 +10,7 @@ cinstrument
 cliffignore
 ctarget
 docsrs
+doctests
 dorny
 endfor
 endmacro

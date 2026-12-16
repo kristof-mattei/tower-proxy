@@ -55,6 +55,9 @@ http-body-util = "0.1.3"
 mockito = "1.7.0"
 pretty_assertions = "1.4.1"
 reqwest = "0.13.1"
+rustls = { version = "0.23.48", default-features = false, features = [
+    "aws_lc_rs",
+] }
 tokio = { version = "1.44.0", features = ["macros", "rt-multi-thread"] }
 
 [[example]]

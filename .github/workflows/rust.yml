@@ -258,6 +258,12 @@ jobs:
           # the test report's check run can appear in any workflow's section on GitHub, so it cannot gate All Done, this step fails the job instead
           exit 1
 
+      - name: Run tests (rustls webpki roots, no crypto backend)
+        # the `--all-features` build does not contain the `cfg` branch without `rustls-aws-lc` and `rustls-ring`
+        shell: bash
+        run: |
+          cargo test --no-default-features --features=http1,rustls-webpki-roots --all-targets --locked --workspace
+
   cargo-clippy-and-report:
     name: Cargo clippy (and report)
     runs-on: ubuntu-26.04

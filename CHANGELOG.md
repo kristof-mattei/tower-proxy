@@ -1,5 +1,11 @@
 <!-- header goes here -->
-## [0.11.1](https://github.com/kristof-mattei/tower-proxy/compare/v0.11.0..v0.11.1) - 2026-12-15
+## [0.11.2](https://github.com/kristof-mattei/tower-proxy/compare/v0.11.1..v0.11.2) - 2026-12-16
+
+### 📚 Documentation
+
+- Deprecate the `rustls-ring` feature by [Kristof Mattei](https://github.com/kristof-mattei) in [#761](https://github.com/kristof-mattei/tower-proxy/pull/761) ([`e83a06a`](https://github.com/kristof-mattei/tower-proxy/commit/e83a06aedb9a36b7733ca5886bb4e426f4888fb8))
+- Mark `rustls-ring` as deprecated in the `rustls_default()` docs by [Kristof Mattei](https://github.com/kristof-mattei) in [#764](https://github.com/kristof-mattei/tower-proxy/pull/764) ([`2d34082`](https://github.com/kristof-mattei/tower-proxy/commit/2d34082532e0d13ee46e54c7abc15a8424b888b1))
+## [0.11.1](https://github.com/kristof-mattei/tower-proxy/compare/v0.11.0..v0.11.1) - 2026-12-16
 
 ### 🐛 Bug Fixes
 

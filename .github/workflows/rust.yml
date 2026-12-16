@@ -79,7 +79,7 @@ jobs:
       - name: Build
         shell: bash
         run: |
-          # shellcheck disable=SC2086 # CARGO_FEATURES can hold more than one flag
+          # shellcheck disable=SC2086 # CARGO_FEATURES can contain more than one flag
           cargo build ${CARGO_FEATURES} --all-targets --locked --workspace
 
   cargo-fmt:

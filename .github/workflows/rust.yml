@@ -499,6 +499,31 @@ jobs:
           # shellcheck disable=SC2086 # CARGO_FEATURES can contain more than one flag
           cargo +nightly doc ${CARGO_FEATURES} --locked --workspace --no-deps
 
+  cargo-doctests:
+    name: Cargo doctests
+    runs-on: ubuntu-26.04
+    needs:
+      - changes
+    if: |
+      github.event_name == 'pull_request' &&
+      fromJSON(needs.changes.outputs.rust) == true
+    steps:
+      - *checkout
+
+      - parallel:
+          - *set_up_mold
+
+          - *set_up_toolchain
+
+          - *set_up_sccache
+
+      - name: Run doctests
+        # `--all-targets` excludes the doctests, and nextest does not run them
+        shell: bash
+        run: |
+          # shellcheck disable=SC2086 # CARGO_FEATURES can contain more than one flag
+          cargo test ${CARGO_FEATURES} --doc --locked --workspace
+
   all-done:
     name: Rust All done
     # this is the job that should be marked as required on GitHub. It's the only one that'll reliably trigger
@@ -513,6 +538,7 @@ jobs:
       - cargo-build
       - cargo-clippy-and-report
       - cargo-docs
+      - cargo-doctests
       - cargo-examples
       - cargo-fmt
       - cargo-minimal-versions

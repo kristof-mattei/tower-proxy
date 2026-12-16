@@ -93,7 +93,7 @@ where
 ///   provider, then use that provider;
 /// - otherwise, if the feature `rustls-aws-lc` is enabled, then use
 ///   [`rustls::crypto::aws_lc_rs::default_provider()`][aws-lc-rs-provider];
-/// - otherwise, if the feature `rustls-ring` is enabled, then use
+/// - otherwise, if the feature `rustls-ring` ([deprecated](crate#deprecation-of-rustls-ring)) is enabled, then use
 ///   [`rustls::crypto::ring::default_provider()`][ring-provider];
 /// - otherwise, `rustls_default()` panics.
 ///

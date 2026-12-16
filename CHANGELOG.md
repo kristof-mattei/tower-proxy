@@ -1,201 +1,211 @@
 <!-- header goes here -->
+## [0.11.1](https://github.com/kristof-mattei/tower-proxy/compare/v0.11.0..v0.11.1) - 2026-12-15
+
+### 🐛 Bug Fixes
+
+- Replace deprecated `hyper-rustls` root methods with their `with_provider_and_*` variants by [Kristof Mattei](https://github.com/kristof-mattei) in [#756](https://github.com/kristof-mattei/tower-proxy/pull/756) ([`1cc04be`](https://github.com/kristof-mattei/tower-proxy/commit/1cc04bedae580661723f4c2db94e7b7197e93372))
+- Compile the `rustls` features without `rustls-ring` or `rustls-aws-lc` by [Kristof Mattei](https://github.com/kristof-mattei) in [#758](https://github.com/kristof-mattei/tower-proxy/pull/758) ([`743a5df`](https://github.com/kristof-mattei/tower-proxy/commit/743a5dff8ff332dfe7267928ab2a1a91b2da2555))
+
+### 📚 Documentation
+
+- Add links to the feature-gated items in every feature set by [Kristof Mattei](https://github.com/kristof-mattei) in [#759](https://github.com/kristof-mattei/tower-proxy/pull/759) ([`5ba18d8`](https://github.com/kristof-mattei/tower-proxy/commit/5ba18d8302feab243cc9504613640b561ed93ebf))
 ## [0.11.0](https://github.com/kristof-mattei/tower-proxy/compare/v0.10.1..v0.11.0) - 2026-11-08
 
 ### 🚀 Features
 
-- Add `SECURITY.md` to explain our policy by [Kristof Mattei](https://github.com/kristof-mattei) ([`227376f`](https://github.com/kristof-mattei/tower-proxy/commit/227376f11dc50b3b474fcc475197fbe4a8b4dec7))
+- Add `SECURITY.md` to explain our policy by [Kristof Mattei](https://github.com/kristof-mattei) in [#630](https://github.com/kristof-mattei/tower-proxy/pull/630) ([`227376f`](https://github.com/kristof-mattei/tower-proxy/commit/227376f11dc50b3b474fcc475197fbe4a8b4dec7))
 
 ### 🐛 Bug Fixes
 
-- *(ci)* Re-enable zizmore ref-pin, now that zizmor supports actions-lock by [Kristof Mattei](https://github.com/kristof-mattei) ([`471d815`](https://github.com/kristof-mattei/tower-proxy/commit/471d815fe58c37310aabf030769ccbbb4a48d631))
-- *(docker)* Restore `docker-clean` and clear the apt lists in build stages by [Kristof Mattei](https://github.com/kristof-mattei) ([`ef0a0a4`](https://github.com/kristof-mattei/tower-proxy/commit/ef0a0a42bb7090fe532f65183fe115ee0ba00a1f))
-- Separate `error=true` from the `skip` list in the Dockerfile `check` directive by [Kristof Mattei](https://github.com/kristof-mattei) ([`a2d3c17`](https://github.com/kristof-mattei/tower-proxy/commit/a2d3c17ccf0b8155d91fb1861f92a09056706246))
-- Replace misspelled `rerun-if-changed-env` build script directives by [Kristof Mattei](https://github.com/kristof-mattei) ([`e23e057`](https://github.com/kristof-mattei/tower-proxy/commit/e23e057297597154b6281adcc4e399ac428df530))
+- *(ci)* Re-enable zizmore ref-pin, now that zizmor supports actions-lock by [Kristof Mattei](https://github.com/kristof-mattei) in [#626](https://github.com/kristof-mattei/tower-proxy/pull/626) ([`471d815`](https://github.com/kristof-mattei/tower-proxy/commit/471d815fe58c37310aabf030769ccbbb4a48d631))
+- *(docker)* Restore `docker-clean` and clear the apt lists in build stages by [Kristof Mattei](https://github.com/kristof-mattei) in [#641](https://github.com/kristof-mattei/tower-proxy/pull/641) ([`ef0a0a4`](https://github.com/kristof-mattei/tower-proxy/commit/ef0a0a42bb7090fe532f65183fe115ee0ba00a1f))
+- Separate `error=true` from the `skip` list in the Dockerfile `check` directive by [Kristof Mattei](https://github.com/kristof-mattei) in [#559](https://github.com/kristof-mattei/tower-proxy/pull/559) ([`a2d3c17`](https://github.com/kristof-mattei/tower-proxy/commit/a2d3c17ccf0b8155d91fb1861f92a09056706246))
+- Replace misspelled `rerun-if-changed-env` build script directives by [Kristof Mattei](https://github.com/kristof-mattei) in [#608](https://github.com/kristof-mattei/tower-proxy/pull/608) ([`e23e057`](https://github.com/kristof-mattei/tower-proxy/commit/e23e057297597154b6281adcc4e399ac428df530))
 
 ### 📚 Documentation
 
-- Rewrite narrating and hard-wrapped comments by [Kristof Mattei](https://github.com/kristof-mattei) ([`4c4488c`](https://github.com/kristof-mattei/tower-proxy/commit/4c4488c9bd01ee491a771f582c493fcae855204b))
-- Fix grammar and the Apache license link in `README.md` by [Kristof Mattei](https://github.com/kristof-mattei) ([`f8e0c5f`](https://github.com/kristof-mattei/tower-proxy/commit/f8e0c5f209ea5cbb6f957ea4a08f64ab79ead14c))
+- Rewrite narrating and hard-wrapped comments by [Kristof Mattei](https://github.com/kristof-mattei) in [#636](https://github.com/kristof-mattei/tower-proxy/pull/636) ([`4c4488c`](https://github.com/kristof-mattei/tower-proxy/commit/4c4488c9bd01ee491a771f582c493fcae855204b))
+- Fix grammar and the Apache license link in `README.md` by [Kristof Mattei](https://github.com/kristof-mattei) in [#647](https://github.com/kristof-mattei/tower-proxy/pull/647) ([`f8e0c5f`](https://github.com/kristof-mattei/tower-proxy/commit/f8e0c5f209ea5cbb6f957ea4a08f64ab79ead14c))
 
 ### ⚡ Performance
 
-- Remove the redundant workspace build from `Dockerfile` by [Kristof Mattei](https://github.com/kristof-mattei) ([`23c6dc3`](https://github.com/kristof-mattei/tower-proxy/commit/23c6dc32e5e06e82e0129b22eb99221233fd73cb))
+- Remove the redundant workspace build from `Dockerfile` by [Kristof Mattei](https://github.com/kristof-mattei) in [#610](https://github.com/kristof-mattei/tower-proxy/pull/610) ([`23c6dc3`](https://github.com/kristof-mattei/tower-proxy/commit/23c6dc32e5e06e82e0129b22eb99221233fd73cb))
 
 ### 🎨 Styling
 
-- *(docker)* Quote `${TARGET}` and `${APPLICATION_NAME}` in `RUN` instructions by [Kristof Mattei](https://github.com/kristof-mattei) ([`11eab77`](https://github.com/kristof-mattei/tower-proxy/commit/11eab77be3ab09c087d326f937540367eb751748))
+- *(docker)* Quote `${TARGET}` and `${APPLICATION_NAME}` in `RUN` instructions by [Kristof Mattei](https://github.com/kristof-mattei) in [#641](https://github.com/kristof-mattei/tower-proxy/pull/641) ([`11eab77`](https://github.com/kristof-mattei/tower-proxy/commit/11eab77be3ab09c087d326f937540367eb751748))
 
 ### ⚙️ Miscellaneous Tasks
 
-- *(ci)* Increase timeouts by [Kristof Mattei](https://github.com/kristof-mattei) ([`afdcbb4`](https://github.com/kristof-mattei/tower-proxy/commit/afdcbb4ad0875a47571030915a6e00c07283b90e))
-- *(ci)* Github Actions lockfile by [Kristof Mattei](https://github.com/kristof-mattei) ([`8078cbd`](https://github.com/kristof-mattei/tower-proxy/commit/8078cbd75540f6564075545bb0ad35fd6e21c5a2))
-- *(ci)* Github Actions lockfile by [Kristof Mattei](https://github.com/kristof-mattei) ([`cbb2c25`](https://github.com/kristof-mattei/tower-proxy/commit/cbb2c25d049203198a0d136334cf72546363c1e6))
-- *(ci)* Allow ref-pinned actions in `zizmor` since `actions.lock` pins them by [Kristof Mattei](https://github.com/kristof-mattei) ([`7b78db9`](https://github.com/kristof-mattei/tower-proxy/commit/7b78db9c9c257e04524ad83949334b7bc1af6ecc))
-- *(docker)* Compare the PR image against its base commit's image instead of `edge` by [Kristof Mattei](https://github.com/kristof-mattei) ([`73bd78b`](https://github.com/kristof-mattei/tower-proxy/commit/73bd78b97674f97a64d1b60f3fa294d8fcf5cf3a))
-- *(github)* Lint the pull request title by [Kristof Mattei](https://github.com/kristof-mattei) ([`35a772a`](https://github.com/kristof-mattei/tower-proxy/commit/35a772aaf4901097a0d8c27bd681515f8f1f9bea))
-- *(lint)* Address new lints by [Kristof Mattei](https://github.com/kristof-mattei) ([`df3addc`](https://github.com/kristof-mattei/tower-proxy/commit/df3addc0020be548c853c4e035cb8e0a0bf8067b))
-- *(lint)* Add link to bug by [Kristof Mattei](https://github.com/kristof-mattei) ([`1ca99b0`](https://github.com/kristof-mattei/tower-proxy/commit/1ca99b0f1ebeb228958fa96fb4f8b5451727b6dd))
-- *(release)* Compare the release commit's base image instead of `edge` by [Kristof Mattei](https://github.com/kristof-mattei) ([`08f21ab`](https://github.com/kristof-mattei/tower-proxy/commit/08f21ab3ca6724b24275b69c9479a49fba0823a2))
-- *(release)* Check new ballot entries by default by [Kristof Mattei](https://github.com/kristof-mattei) ([`5289fde`](https://github.com/kristof-mattei/tower-proxy/commit/5289fde59cfc0439d843f2c8f37df2f7e91fac56))
-- *(release)* Verify the release commit against the rendered ballot by [Kristof Mattei](https://github.com/kristof-mattei) ([`4de328a`](https://github.com/kristof-mattei/tower-proxy/commit/4de328a3550b5e4972c766d8c36296d4ca8ce8be))
-- *(release)* Exclude superseded dependency bumps through `.cliffignore` by [Kristof Mattei](https://github.com/kristof-mattei) ([`029c3c1`](https://github.com/kristof-mattei/tower-proxy/commit/029c3c143158eef954188717243b1a6abc37839e))
-- *(release)* List breaking changes in a section of their own by [Kristof Mattei](https://github.com/kristof-mattei) ([`e2a4a21`](https://github.com/kristof-mattei/tower-proxy/commit/e2a4a2167f6921d49bc2b7d43b62b3c13a9d1e11))
-- *(release)* Render the breaking change description as a paragraph, not a list item by [Kristof Mattei](https://github.com/kristof-mattei) ([`639bae2`](https://github.com/kristof-mattei/tower-proxy/commit/639bae2d5d5fbeec2a97b950b044af86bbbe8ff6))
-- *(release)* Show the author's full name in changelog entries by [Kristof Mattei](https://github.com/kristof-mattei) ([`b10d44c`](https://github.com/kristof-mattei/tower-proxy/commit/b10d44c0a2c2532cd14906055a86f446be0783b8))
-- *(release)* Show the author's name on commits without a GitHub account by [Kristof Mattei](https://github.com/kristof-mattei) ([`5f04f16`](https://github.com/kristof-mattei/tower-proxy/commit/5f04f16dc10a83945789cb1a54bb23bf6e5cd866))
-- *(release)* Escape Markdown in changelog author names by [Kristof Mattei](https://github.com/kristof-mattei) ([`f0a0080`](https://github.com/kristof-mattei/tower-proxy/commit/f0a00802c78ed7dd2cf95324e35790aae9f3f822))
-- Shfmt by [Kristof Mattei](https://github.com/kristof-mattei) ([`6fbb336`](https://github.com/kristof-mattei/tower-proxy/commit/6fbb3360eb67cbb99bd16caf8ba3b51e8e1af54f))
-- Support GitHub stacked PRs by [Kristof Mattei](https://github.com/kristof-mattei) ([`5f43637`](https://github.com/kristof-mattei/tower-proxy/commit/5f43637d79da34027396a78034bc9618e9d1aaf8))
-- Run the changelog selection check on stacked PRs by [Kristof Mattei](https://github.com/kristof-mattei) ([`02e9dd7`](https://github.com/kristof-mattei/tower-proxy/commit/02e9dd7b88a57134eadcf5034a1cdc9418d1c928))
-- Fail the retag when the PR's artifacts were built against another base by [Kristof Mattei](https://github.com/kristof-mattei) ([`4f413a3`](https://github.com/kristof-mattei/tower-proxy/commit/4f413a3ee58db1614ba3437e6ee9188be9668dc8))
-- Identify the build cache's PR from the incoming PR's image by [Kristof Mattei](https://github.com/kristof-mattei) ([`adfa27a`](https://github.com/kristof-mattei/tower-proxy/commit/adfa27aa44c8f8a8ac1d0e7437d05e4cb96842ce))
-- End the `grcov` test-module exclusion at the closing brace by [Kristof Mattei](https://github.com/kristof-mattei) ([`12d6daf`](https://github.com/kristof-mattei/tower-proxy/commit/12d6daf7f488ff326e1ce0f0015c17b80a7a0971))
-- End the `grcov` test-module branch exclusion at the closing brace by [Kristof Mattei](https://github.com/kristof-mattei) ([`2a9d642`](https://github.com/kristof-mattei/tower-proxy/commit/2a9d6424a522b62e6c9f5bdd9b11c44bb8239dd1))
-- End the `grcov` test-module exclusions only at a bare closing brace by [Kristof Mattei](https://github.com/kristof-mattei) ([`0e0176f`](https://github.com/kristof-mattei/tower-proxy/commit/0e0176f7f2120fa4ea73e52e1ad987ba62319b8f))
-- Consolidate the coverage pipeline into `generate-test-report.sh` by [Kristof Mattei](https://github.com/kristof-mattei) ([`a30c4db`](https://github.com/kristof-mattei/tower-proxy/commit/a30c4dbb2df96934f42afd83df484c328e3eeba0))
-- Disable rust & typescript codeql by [Kristof Mattei](https://github.com/kristof-mattei) ([`9071ffb`](https://github.com/kristof-mattei/tower-proxy/commit/9071ffb9959bbc8690d10d6320d51954573046e9))
-- Remove CodeQL by [Kristof Mattei](https://github.com/kristof-mattei) ([`e065d20`](https://github.com/kristof-mattei/tower-proxy/commit/e065d201dcd7901fa879e98f95795dd22adaec55))
-- Remove the merge-SHA `TODO` that the retag base check covers by [Kristof Mattei](https://github.com/kristof-mattei) ([`cfebda2`](https://github.com/kristof-mattei/tower-proxy/commit/cfebda2941093385c351175c27760fff87bc5681))
-- Preload the `docker/scout-action` binary with a token by [Kristof Mattei](https://github.com/kristof-mattei) ([`590641a`](https://github.com/kristof-mattei/tower-proxy/commit/590641abb20536d4b3d3d522513dbc806d6ba24e))
-- Shorten the retag run wait below the `ubuntu-slim` 15-minute job limit by [Kristof Mattei](https://github.com/kristof-mattei) ([`e847e26`](https://github.com/kristof-mattei/tower-proxy/commit/e847e266d79c0a7e97558b09659652cc2a58aed9))
-- Deny allow-by-default `rustc` lints without a `clippy` equivalent by [Kristof Mattei](https://github.com/kristof-mattei) ([`94b0f18`](https://github.com/kristof-mattei/tower-proxy/commit/94b0f1828518c3aa3d64b75dded6c80c0d505f2e))
-- Track Clippy 1.97 and 1.99 restriction lints, deny `inline_modules` by [Kristof Mattei](https://github.com/kristof-mattei) ([`c06adf7`](https://github.com/kristof-mattei/tower-proxy/commit/c06adf7d6eb1c68e64c9de790e50c159c562e3f2))
-- Move the next-version calculation into `calculate-next-version` by [Kristof Mattei](https://github.com/kristof-mattei) ([`2afb59c`](https://github.com/kristof-mattei/tower-proxy/commit/2afb59c01fdbb35748fdab8de0715c3e40b27001))
-- Check the public API against the latest release with `cargo semver-checks` by [Kristof Mattei](https://github.com/kristof-mattei) ([`b72d110`](https://github.com/kristof-mattei/tower-proxy/commit/b72d1106cf6c65384f63a6277ffc2c2eecb63af3))
-- Stop denying `unused_results`, too noisy by [Kristof Mattei](https://github.com/kristof-mattei) ([`ea0ba8d`](https://github.com/kristof-mattei/tower-proxy/commit/ea0ba8d39e52203f388338255ebc1e2f52c582c6))
-- Set up sccache before installing `cargo-edit` by [Kristof Mattei](https://github.com/kristof-mattei) ([`f6bdb23`](https://github.com/kristof-mattei/tower-proxy/commit/f6bdb23a4d4a441d85d77c70e5450461fd129415))
-- Report container layer sizes to Codecov bundle analysis by [Kristof Mattei](https://github.com/kristof-mattei) ([`dd9a929`](https://github.com/kristof-mattei/tower-proxy/commit/dd9a929b110c40a34242f2e12b6c54ae49fd9782))
-- Make `report-container-size.js` pass oxlint by [Kristof Mattei](https://github.com/kristof-mattei) ([`f704727`](https://github.com/kristof-mattei/tower-proxy/commit/f704727f63c6ac16ed7cff7dfa8ba91af1440549))
-- Drop duplicate fork checks from `docker-attest` and rewrite job condition comments by [Kristof Mattei](https://github.com/kristof-mattei) ([`8e57c97`](https://github.com/kristof-mattei/tower-proxy/commit/8e57c97652f7409476f84c885c6ab52b074d064e))
-- Use the shared Qlty source from `qlty-config` by [Kristof Mattei](https://github.com/kristof-mattei) ([`222c681`](https://github.com/kristof-mattei/tower-proxy/commit/222c68110b2e908f821d3b40b76b88c3d050e643))
-- Record nightly-only `implicit_provenance_casts` lint by [Kristof Mattei](https://github.com/kristof-mattei) ([`a051591`](https://github.com/kristof-mattei/tower-proxy/commit/a051591df2161a987760a081cbc77254f341ad2c))
+- *(ci)* Increase timeouts by [Kristof Mattei](https://github.com/kristof-mattei) in [#536](https://github.com/kristof-mattei/tower-proxy/pull/536) ([`afdcbb4`](https://github.com/kristof-mattei/tower-proxy/commit/afdcbb4ad0875a47571030915a6e00c07283b90e))
+- *(ci)* Github Actions lockfile by [Kristof Mattei](https://github.com/kristof-mattei) in [#576](https://github.com/kristof-mattei/tower-proxy/pull/576) ([`8078cbd`](https://github.com/kristof-mattei/tower-proxy/commit/8078cbd75540f6564075545bb0ad35fd6e21c5a2))
+- *(ci)* Github Actions lockfile by [Kristof Mattei](https://github.com/kristof-mattei) in [#576](https://github.com/kristof-mattei/tower-proxy/pull/576) ([`cbb2c25`](https://github.com/kristof-mattei/tower-proxy/commit/cbb2c25d049203198a0d136334cf72546363c1e6))
+- *(ci)* Allow ref-pinned actions in `zizmor` since `actions.lock` pins them by [Kristof Mattei](https://github.com/kristof-mattei) in [#576](https://github.com/kristof-mattei/tower-proxy/pull/576) ([`7b78db9`](https://github.com/kristof-mattei/tower-proxy/commit/7b78db9c9c257e04524ad83949334b7bc1af6ecc))
+- *(docker)* Compare the PR image against its base commit's image instead of `edge` by [Kristof Mattei](https://github.com/kristof-mattei) in [#536](https://github.com/kristof-mattei/tower-proxy/pull/536) ([`73bd78b`](https://github.com/kristof-mattei/tower-proxy/commit/73bd78b97674f97a64d1b60f3fa294d8fcf5cf3a))
+- *(github)* Lint the pull request title by [Kristof Mattei](https://github.com/kristof-mattei) in [#513](https://github.com/kristof-mattei/tower-proxy/pull/513) ([`35a772a`](https://github.com/kristof-mattei/tower-proxy/commit/35a772aaf4901097a0d8c27bd681515f8f1f9bea))
+- *(lint)* Address new lints by [Kristof Mattei](https://github.com/kristof-mattei) in [#587](https://github.com/kristof-mattei/tower-proxy/pull/587) ([`df3addc`](https://github.com/kristof-mattei/tower-proxy/commit/df3addc0020be548c853c4e035cb8e0a0bf8067b))
+- *(lint)* Add link to bug by [Kristof Mattei](https://github.com/kristof-mattei) in [#589](https://github.com/kristof-mattei/tower-proxy/pull/589) ([`1ca99b0`](https://github.com/kristof-mattei/tower-proxy/commit/1ca99b0f1ebeb228958fa96fb4f8b5451727b6dd))
+- *(release)* Compare the release commit's base image instead of `edge` by [Kristof Mattei](https://github.com/kristof-mattei) in [#536](https://github.com/kristof-mattei/tower-proxy/pull/536) ([`08f21ab`](https://github.com/kristof-mattei/tower-proxy/commit/08f21ab3ca6724b24275b69c9479a49fba0823a2))
+- *(release)* Check new ballot entries by default by [Kristof Mattei](https://github.com/kristof-mattei) in [#559](https://github.com/kristof-mattei/tower-proxy/pull/559) ([`5289fde`](https://github.com/kristof-mattei/tower-proxy/commit/5289fde59cfc0439d843f2c8f37df2f7e91fac56))
+- *(release)* Verify the release commit against the rendered ballot by [Kristof Mattei](https://github.com/kristof-mattei) in [#567](https://github.com/kristof-mattei/tower-proxy/pull/567) ([`4de328a`](https://github.com/kristof-mattei/tower-proxy/commit/4de328a3550b5e4972c766d8c36296d4ca8ce8be))
+- *(release)* Exclude superseded dependency bumps through `.cliffignore` by [Kristof Mattei](https://github.com/kristof-mattei) in [#567](https://github.com/kristof-mattei/tower-proxy/pull/567) ([`029c3c1`](https://github.com/kristof-mattei/tower-proxy/commit/029c3c143158eef954188717243b1a6abc37839e))
+- *(release)* List breaking changes in a section of their own by [Kristof Mattei](https://github.com/kristof-mattei) in [#570](https://github.com/kristof-mattei/tower-proxy/pull/570) ([`e2a4a21`](https://github.com/kristof-mattei/tower-proxy/commit/e2a4a2167f6921d49bc2b7d43b62b3c13a9d1e11))
+- *(release)* Render the breaking change description as a paragraph, not a list item by [Kristof Mattei](https://github.com/kristof-mattei) in [#586](https://github.com/kristof-mattei/tower-proxy/pull/586) ([`639bae2`](https://github.com/kristof-mattei/tower-proxy/commit/639bae2d5d5fbeec2a97b950b044af86bbbe8ff6))
+- *(release)* Show the author's full name in changelog entries by [Kristof Mattei](https://github.com/kristof-mattei) in [#646](https://github.com/kristof-mattei/tower-proxy/pull/646) ([`b10d44c`](https://github.com/kristof-mattei/tower-proxy/commit/b10d44c0a2c2532cd14906055a86f446be0783b8))
+- *(release)* Show the author's name on commits without a GitHub account by [Kristof Mattei](https://github.com/kristof-mattei) in [#646](https://github.com/kristof-mattei/tower-proxy/pull/646) ([`5f04f16`](https://github.com/kristof-mattei/tower-proxy/commit/5f04f16dc10a83945789cb1a54bb23bf6e5cd866))
+- *(release)* Escape Markdown in changelog author names by [Kristof Mattei](https://github.com/kristof-mattei) in [#646](https://github.com/kristof-mattei/tower-proxy/pull/646) ([`f0a0080`](https://github.com/kristof-mattei/tower-proxy/commit/f0a00802c78ed7dd2cf95324e35790aae9f3f822))
+- Shfmt by [Kristof Mattei](https://github.com/kristof-mattei) in [#513](https://github.com/kristof-mattei/tower-proxy/pull/513) ([`6fbb336`](https://github.com/kristof-mattei/tower-proxy/commit/6fbb3360eb67cbb99bd16caf8ba3b51e8e1af54f))
+- Support GitHub stacked PRs by [Kristof Mattei](https://github.com/kristof-mattei) in [#519](https://github.com/kristof-mattei/tower-proxy/pull/519) ([`5f43637`](https://github.com/kristof-mattei/tower-proxy/commit/5f43637d79da34027396a78034bc9618e9d1aaf8))
+- Run the changelog selection check on stacked PRs by [Kristof Mattei](https://github.com/kristof-mattei) in [#519](https://github.com/kristof-mattei/tower-proxy/pull/519) ([`02e9dd7`](https://github.com/kristof-mattei/tower-proxy/commit/02e9dd7b88a57134eadcf5034a1cdc9418d1c928))
+- Fail the retag when the PR's artifacts were built against another base by [Kristof Mattei](https://github.com/kristof-mattei) in [#519](https://github.com/kristof-mattei/tower-proxy/pull/519) ([`4f413a3`](https://github.com/kristof-mattei/tower-proxy/commit/4f413a3ee58db1614ba3437e6ee9188be9668dc8))
+- Identify the build cache's PR from the incoming PR's image by [Kristof Mattei](https://github.com/kristof-mattei) in [#519](https://github.com/kristof-mattei/tower-proxy/pull/519) ([`adfa27a`](https://github.com/kristof-mattei/tower-proxy/commit/adfa27aa44c8f8a8ac1d0e7437d05e4cb96842ce))
+- End the `grcov` test-module exclusion at the closing brace by [Kristof Mattei](https://github.com/kristof-mattei) in [#536](https://github.com/kristof-mattei/tower-proxy/pull/536) ([`12d6daf`](https://github.com/kristof-mattei/tower-proxy/commit/12d6daf7f488ff326e1ce0f0015c17b80a7a0971))
+- End the `grcov` test-module branch exclusion at the closing brace by [Kristof Mattei](https://github.com/kristof-mattei) in [#536](https://github.com/kristof-mattei/tower-proxy/pull/536) ([`2a9d642`](https://github.com/kristof-mattei/tower-proxy/commit/2a9d6424a522b62e6c9f5bdd9b11c44bb8239dd1))
+- End the `grcov` test-module exclusions only at a bare closing brace by [Kristof Mattei](https://github.com/kristof-mattei) in [#536](https://github.com/kristof-mattei/tower-proxy/pull/536) ([`0e0176f`](https://github.com/kristof-mattei/tower-proxy/commit/0e0176f7f2120fa4ea73e52e1ad987ba62319b8f))
+- Consolidate the coverage pipeline into `generate-test-report.sh` by [Kristof Mattei](https://github.com/kristof-mattei) in [#536](https://github.com/kristof-mattei/tower-proxy/pull/536) ([`a30c4db`](https://github.com/kristof-mattei/tower-proxy/commit/a30c4dbb2df96934f42afd83df484c328e3eeba0))
+- Disable rust & typescript codeql by [Kristof Mattei](https://github.com/kristof-mattei) in [#541](https://github.com/kristof-mattei/tower-proxy/pull/541) ([`9071ffb`](https://github.com/kristof-mattei/tower-proxy/commit/9071ffb9959bbc8690d10d6320d51954573046e9))
+- Remove CodeQL by [Kristof Mattei](https://github.com/kristof-mattei) in [#541](https://github.com/kristof-mattei/tower-proxy/pull/541) ([`e065d20`](https://github.com/kristof-mattei/tower-proxy/commit/e065d201dcd7901fa879e98f95795dd22adaec55))
+- Remove the merge-SHA `TODO` that the retag base check covers by [Kristof Mattei](https://github.com/kristof-mattei) in [#545](https://github.com/kristof-mattei/tower-proxy/pull/545) ([`cfebda2`](https://github.com/kristof-mattei/tower-proxy/commit/cfebda2941093385c351175c27760fff87bc5681))
+- Preload the `docker/scout-action` binary with a token by [Kristof Mattei](https://github.com/kristof-mattei) in [#566](https://github.com/kristof-mattei/tower-proxy/pull/566) ([`590641a`](https://github.com/kristof-mattei/tower-proxy/commit/590641abb20536d4b3d3d522513dbc806d6ba24e))
+- Shorten the retag run wait below the `ubuntu-slim` 15-minute job limit by [Kristof Mattei](https://github.com/kristof-mattei) in [#570](https://github.com/kristof-mattei/tower-proxy/pull/570) ([`e847e26`](https://github.com/kristof-mattei/tower-proxy/commit/e847e266d79c0a7e97558b09659652cc2a58aed9))
+- Deny allow-by-default `rustc` lints without a `clippy` equivalent by [Kristof Mattei](https://github.com/kristof-mattei) in [#587](https://github.com/kristof-mattei/tower-proxy/pull/587) ([`94b0f18`](https://github.com/kristof-mattei/tower-proxy/commit/94b0f1828518c3aa3d64b75dded6c80c0d505f2e))
+- Track Clippy 1.97 and 1.99 restriction lints, deny `inline_modules` by [Kristof Mattei](https://github.com/kristof-mattei) in [#587](https://github.com/kristof-mattei/tower-proxy/pull/587) ([`c06adf7`](https://github.com/kristof-mattei/tower-proxy/commit/c06adf7d6eb1c68e64c9de790e50c159c562e3f2))
+- Move the next-version calculation into `calculate-next-version` by [Kristof Mattei](https://github.com/kristof-mattei) in [#587](https://github.com/kristof-mattei/tower-proxy/pull/587) ([`2afb59c`](https://github.com/kristof-mattei/tower-proxy/commit/2afb59c01fdbb35748fdab8de0715c3e40b27001))
+- Check the public API against the latest release with `cargo semver-checks` by [Kristof Mattei](https://github.com/kristof-mattei) in [#587](https://github.com/kristof-mattei/tower-proxy/pull/587) ([`b72d110`](https://github.com/kristof-mattei/tower-proxy/commit/b72d1106cf6c65384f63a6277ffc2c2eecb63af3))
+- Stop denying `unused_results`, too noisy by [Kristof Mattei](https://github.com/kristof-mattei) in [#587](https://github.com/kristof-mattei/tower-proxy/pull/587) ([`ea0ba8d`](https://github.com/kristof-mattei/tower-proxy/commit/ea0ba8d39e52203f388338255ebc1e2f52c582c6))
+- Set up sccache before installing `cargo-edit` by [Kristof Mattei](https://github.com/kristof-mattei) in [#588](https://github.com/kristof-mattei/tower-proxy/pull/588) ([`f6bdb23`](https://github.com/kristof-mattei/tower-proxy/commit/f6bdb23a4d4a441d85d77c70e5450461fd129415))
+- Report container layer sizes to Codecov bundle analysis by [Kristof Mattei](https://github.com/kristof-mattei) in [#614](https://github.com/kristof-mattei/tower-proxy/pull/614) ([`dd9a929`](https://github.com/kristof-mattei/tower-proxy/commit/dd9a929b110c40a34242f2e12b6c54ae49fd9782))
+- Make `report-container-size.js` pass oxlint by [Kristof Mattei](https://github.com/kristof-mattei) in [#616](https://github.com/kristof-mattei/tower-proxy/pull/616) ([`f704727`](https://github.com/kristof-mattei/tower-proxy/commit/f704727f63c6ac16ed7cff7dfa8ba91af1440549))
+- Drop duplicate fork checks from `docker-attest` and rewrite job condition comments by [Kristof Mattei](https://github.com/kristof-mattei) in [#616](https://github.com/kristof-mattei/tower-proxy/pull/616) ([`8e57c97`](https://github.com/kristof-mattei/tower-proxy/commit/8e57c97652f7409476f84c885c6ab52b074d064e))
+- Use the shared Qlty source from `qlty-config` by [Kristof Mattei](https://github.com/kristof-mattei) in [#642](https://github.com/kristof-mattei/tower-proxy/pull/642) ([`222c681`](https://github.com/kristof-mattei/tower-proxy/commit/222c68110b2e908f821d3b40b76b88c3d050e643))
+- Record nightly-only `implicit_provenance_casts` lint by [Kristof Mattei](https://github.com/kristof-mattei) in [#644](https://github.com/kristof-mattei/tower-proxy/pull/644) ([`a051591`](https://github.com/kristof-mattei/tower-proxy/commit/a051591df2161a987760a081cbc77254f341ad2c))
 
 ### ◀️ Revert
 
-- *(github)* Lint the pull request title by [Kristof Mattei](https://github.com/kristof-mattei) ([`d5d1305`](https://github.com/kristof-mattei/tower-proxy/commit/d5d1305b1026c616cc8a12e141e9f32546fca5eb))
+- *(github)* Lint the pull request title by [Kristof Mattei](https://github.com/kristof-mattei) in [#513](https://github.com/kristof-mattei/tower-proxy/pull/513) ([`d5d1305`](https://github.com/kristof-mattei/tower-proxy/commit/d5d1305b1026c616cc8a12e141e9f32546fca5eb))
 
 ### 💼 Other
 
-- *(docker)* Declare `ARG TARGET` in `rust-cargo-build` by [Kristof Mattei](https://github.com/kristof-mattei) ([`39704b1`](https://github.com/kristof-mattei/tower-proxy/commit/39704b141237d7c46d5270cdf9c07594ed8b97e1))
-- Inline `build-scripts` into the `Dockerfile` by [Kristof Mattei](https://github.com/kristof-mattei) ([`9fcfac0`](https://github.com/kristof-mattei/tower-proxy/commit/9fcfac00d115a651c6de13c257c33ab217aef0e0))
+- *(docker)* Declare `ARG TARGET` in `rust-cargo-build` by [Kristof Mattei](https://github.com/kristof-mattei) in [#642](https://github.com/kristof-mattei/tower-proxy/pull/642) ([`39704b1`](https://github.com/kristof-mattei/tower-proxy/commit/39704b141237d7c46d5270cdf9c07594ed8b97e1))
+- Inline `build-scripts` into the `Dockerfile` by [Kristof Mattei](https://github.com/kristof-mattei) in [#541](https://github.com/kristof-mattei/tower-proxy/pull/541) ([`9fcfac0`](https://github.com/kristof-mattei/tower-proxy/commit/9fcfac00d115a651c6de13c257c33ab217aef0e0))
 ## [0.10.1](https://github.com/kristof-mattei/tower-proxy/compare/v0.10.0..v0.10.1) - 2026-09-22
 
 ### 🐛 Bug Fixes
 
-- *(deps)* Declare the real `tokio` minimum with its `net` feature, and move `bytes` to `[dev-dependencies]` by [Kristof Mattei](https://github.com/kristof-mattei) ([`b08d67c`](https://github.com/kristof-mattei/tower-proxy/commit/b08d67c87035d0ae89a86260dbf1c077cec1883c))
+- *(deps)* Declare the real `tokio` minimum with its `net` feature, and move `bytes` to `[dev-dependencies]` by [Kristof Mattei](https://github.com/kristof-mattei) in [#491](https://github.com/kristof-mattei/tower-proxy/pull/491) ([`b08d67c`](https://github.com/kristof-mattei/tower-proxy/commit/b08d67c87035d0ae89a86260dbf1c077cec1883c))
 
 ### ⚙️ Miscellaneous Tasks
 
-- *(ci)* Deployed crates link to deployed version by [Kristof Mattei](https://github.com/kristof-mattei) ([`ae46c65`](https://github.com/kristof-mattei/tower-proxy/commit/ae46c657952d31fcb445012cf3fd2dbaa5cf3137))
-- Keep the mold flag in the MSRV check by [Kristof Mattei](https://github.com/kristof-mattei) ([`a05642d`](https://github.com/kristof-mattei/tower-proxy/commit/a05642de7dd39be967d122280594bab32c3f7712))
-- Build and test against the declared minimal versions by [Kristof Mattei](https://github.com/kristof-mattei) ([`25c11cf`](https://github.com/kristof-mattei/tower-proxy/commit/25c11cf47617a993e752ce184e6c01c8b1c975f8))
-- Check the public API of a pull request with `cargo semver-checks` by [Kristof Mattei](https://github.com/kristof-mattei) ([`474e773`](https://github.com/kristof-mattei/tower-proxy/commit/474e7737277724792fe83ce1ff1ad8d7c925ac9b))
+- *(ci)* Deployed crates link to deployed version by [Kristof Mattei](https://github.com/kristof-mattei) in [#378](https://github.com/kristof-mattei/tower-proxy/pull/378) ([`ae46c65`](https://github.com/kristof-mattei/tower-proxy/commit/ae46c657952d31fcb445012cf3fd2dbaa5cf3137))
+- Keep the mold flag in the MSRV check by [Kristof Mattei](https://github.com/kristof-mattei) in [#484](https://github.com/kristof-mattei/tower-proxy/pull/484) ([`a05642d`](https://github.com/kristof-mattei/tower-proxy/commit/a05642de7dd39be967d122280594bab32c3f7712))
+- Build and test against the declared minimal versions by [Kristof Mattei](https://github.com/kristof-mattei) in [#491](https://github.com/kristof-mattei/tower-proxy/pull/491) ([`25c11cf`](https://github.com/kristof-mattei/tower-proxy/commit/25c11cf47617a993e752ce184e6c01c8b1c975f8))
+- Check the public API of a pull request with `cargo semver-checks` by [Kristof Mattei](https://github.com/kristof-mattei) in [#492](https://github.com/kristof-mattei/tower-proxy/pull/492) ([`474e773`](https://github.com/kristof-mattei/tower-proxy/commit/474e7737277724792fe83ce1ff1ad8d7c925ac9b))
 ## [0.10.0](https://github.com/kristof-mattei/tower-proxy/compare/v0.9.1..v0.10.0) - 2026-08-15
 
 ### ⚠️ Breaking Changes
 
-- Path rewriters accept owned strings by [Kristof Mattei](https://github.com/kristof-mattei) ([`0483ca5`](https://github.com/kristof-mattei/tower-proxy/commit/0483ca5a8200983b5f6369c310f71169d9152cc4))
+- Path rewriters accept owned strings by [Kristof Mattei](https://github.com/kristof-mattei) in [#372](https://github.com/kristof-mattei/tower-proxy/pull/372) ([`0483ca5`](https://github.com/kristof-mattei/tower-proxy/commit/0483ca5a8200983b5f6369c310f71169d9152cc4))
 
   The rewriter types take type parameters instead of a lifetime, e.g. `ReplaceAll<'static>` is now `ReplaceAll<&'static str, &'static str>`.
 
 ### 🚀 Features
 
-- *(rewrite)* Add `AppendPathPrefix`, a slash-safe alternative to `AppendPrefix` by [Kristof Mattei](https://github.com/kristof-mattei) ([`220560a`](https://github.com/kristof-mattei/tower-proxy/commit/220560aae6488d72612fda2b80602ef84ea86562))
+- *(rewrite)* Add `AppendPathPrefix`, a slash-safe alternative to `AppendPrefix` by [Kristof Mattei](https://github.com/kristof-mattei) in [#376](https://github.com/kristof-mattei/tower-proxy/pull/376) ([`220560a`](https://github.com/kristof-mattei/tower-proxy/commit/220560aae6488d72612fda2b80602ef84ea86562))
 ## [0.9.1](https://github.com/kristof-mattei/tower-proxy/compare/v0.9.0..v0.9.1) - 2026-08-14
 
 ### 🐛 Bug Fixes
 
-- *(ci)* Parallel upload by [Kristof Mattei](https://github.com/kristof-mattei) ([`c690c06`](https://github.com/kristof-mattei/tower-proxy/commit/c690c0622b43647b20f2f31e5a2b8fcab6418b3c))
-- *(ci)* Disable caching ./target by [Kristof Mattei](https://github.com/kristof-mattei) ([`b9452ad`](https://github.com/kristof-mattei/tower-proxy/commit/b9452adde2041cfb056b250b9dc1fe33ff81347b))
-- *(ci)* `warm-up-cache` does not need mold by [Kristof Mattei](https://github.com/kristof-mattei) ([`b1f29a5`](https://github.com/kristof-mattei/tower-proxy/commit/b1f29a5cf0d51fb9b9d5c86f3a437548832b04e9))
-- *(ci)* Don't cache cargo registry by [Kristof Mattei](https://github.com/kristof-mattei) ([`4122327`](https://github.com/kristof-mattei/tower-proxy/commit/41223274ed701eafd121660d73c9d77bb073167d))
-- *(ci)* Disable registry caching in crate release by [Kristof Mattei](https://github.com/kristof-mattei) ([`227ac02`](https://github.com/kristof-mattei/tower-proxy/commit/227ac0201fe4cf8ad8a6f8d5df08c1c369b11df5))
-- *(ci)* Add missing read permissions by [Kristof Mattei](https://github.com/kristof-mattei) ([`0272238`](https://github.com/kristof-mattei/tower-proxy/commit/027223880c30bf615630839cf7913ba63549b4fd))
-- *(ci)* Retry installing spellcheck, it's sometimes flaky, also disable compile when the HTTP request fails by [Kristof Mattei](https://github.com/kristof-mattei) ([`1dd49a7`](https://github.com/kristof-mattei/tower-proxy/commit/1dd49a7b7cda4f75ec810e29fdea0c7e7357abd5))
-- *(ci)* Disable asking for funds when installing pnpm by [Kristof Mattei](https://github.com/kristof-mattei) ([`b661b33`](https://github.com/kristof-mattei/tower-proxy/commit/b661b336aeed70395e1a0a25484b48d88f6d3cb4))
-- *(ci)* Merge the PR based on the branch name, not the url by [Kristof Mattei](https://github.com/kristof-mattei) ([`b0af60a`](https://github.com/kristof-mattei/tower-proxy/commit/b0af60a01b2f10665e3d2ffaf658fc5e9f4c1cff))
-- *(ci)* Address actionlint by [Kristof Mattei](https://github.com/kristof-mattei) ([`3d8e464`](https://github.com/kristof-mattei/tower-proxy/commit/3d8e4648ec20159a31b930c0a6a6f39fa5b0eb6e))
-- *(ci)* Poll for the release source tag instead of racing the push retag by [Kristof Mattei](https://github.com/kristof-mattei) ([`c0be1d5`](https://github.com/kristof-mattei/tower-proxy/commit/c0be1d5486cbb92bf8772e4aff991b4da9861f99))
-- *(ci)* Skip Docker Hub tags that already exist with the expected digest by [Kristof Mattei](https://github.com/kristof-mattei) ([`784a607`](https://github.com/kristof-mattei/tower-proxy/commit/784a607d54f6872e85ed0fc069377ae347530858))
-- *(ci)* Give untagged container versions a grace period before cleanup by [Kristof Mattei](https://github.com/kristof-mattei) ([`9ee8d74`](https://github.com/kristof-mattei/tower-proxy/commit/9ee8d74bd0d58c14a23d09343a26efe31527a8b7))
-- *(ci)* Retry the PR number lookup when retagging the build cache by [Kristof Mattei](https://github.com/kristof-mattei) ([`0d2e88a`](https://github.com/kristof-mattei/tower-proxy/commit/0d2e88a8e91d40e49896be88e8f9d9ecc25ee6ed))
-- *(ci)* Grant issues read so test result comments work in private repos by [Kristof Mattei](https://github.com/kristof-mattei) ([`d005c4c`](https://github.com/kristof-mattei/tower-proxy/commit/d005c4c7eba096267cbbb1130e652ff6b71797f3))
-- *(ci)* Retry transient `gh api` failures in container cleanup by [Kristof Mattei](https://github.com/kristof-mattei) ([`7fbd45f`](https://github.com/kristof-mattei/tower-proxy/commit/7fbd45f01ce847d0fcba1ed4ccecef9288360a57))
-- *(deps)* Update rust crate mimalloc to 0.1.52 by [renovate\[bot\]](https://github.com/renovate[bot]) ([`1890f97`](https://github.com/kristof-mattei/tower-proxy/commit/1890f97240cf108d41c370179666282ebe343759))
-- *(deps)* Pin dependencies by [renovate\[bot\]](https://github.com/renovate[bot]) ([`6e3faf5`](https://github.com/kristof-mattei/tower-proxy/commit/6e3faf5afa52deaeb3d8539dc6e2f79268559d11))
-- Only update lock file for rust dependencies by [Kristof Mattei](https://github.com/kristof-mattei) ([`cd505ec`](https://github.com/kristof-mattei/tower-proxy/commit/cd505ec0e1f5a64128cbf64c4437dc9ab1ec882f))
-- `cargo-fmt` does not need cache, and shouldn't try to restore it, worse, it could save a broken cache should `warm-up-cache` fail by [Kristof Mattei](https://github.com/kristof-mattei) ([`f30035a`](https://github.com/kristof-mattei/tower-proxy/commit/f30035a937be4e0f0ff705beb239c300b7d7c3a4))
-- Remove the `-build` in the cache name by [Kristof Mattei](https://github.com/kristof-mattei) ([`ec0649f`](https://github.com/kristof-mattei/tower-proxy/commit/ec0649fb55579105c509cadd533d83e0143eb150))
-- Only restore by [Kristof Mattei](https://github.com/kristof-mattei) ([`cb8f178`](https://github.com/kristof-mattei/tower-proxy/commit/cb8f1786ae3b72f919f13b8a73410ba63c0b2b86))
-- Remove spellcheck reference, no longer needed by [Kristof Mattei](https://github.com/kristof-mattei) ([`377aef7`](https://github.com/kristof-mattei/tower-proxy/commit/377aef7e488f55e8b6c2ff61e95727a33fb5ce72))
-- Prettier config typescript version by [Kristof Mattei](https://github.com/kristof-mattei) ([`9a04bc8`](https://github.com/kristof-mattei/tower-proxy/commit/9a04bc814c428efb9b1af82b6395e8a08fb69caa))
-- For markdown, decrease tabwidth by [Kristof Mattei](https://github.com/kristof-mattei) ([`775286c`](https://github.com/kristof-mattei/tower-proxy/commit/775286c57e10452aa3580f168399f48f50066e40))
-- Actionlint errors by [Kristof Mattei](https://github.com/kristof-mattei) ([`e38f3c8`](https://github.com/kristof-mattei/tower-proxy/commit/e38f3c8da6c8288fa80963b821eddb728479b2fd))
-- Downgrade request versions above HTTP/1.1 before forwarding by [Kristof Mattei](https://github.com/kristof-mattei) ([`43a4076`](https://github.com/kristof-mattei/tower-proxy/commit/43a40765b6aeb2edec401ce3519cab13298a4d43))
+- *(ci)* Parallel upload by [Kristof Mattei](https://github.com/kristof-mattei) in [#232](https://github.com/kristof-mattei/tower-proxy/pull/232) ([`c690c06`](https://github.com/kristof-mattei/tower-proxy/commit/c690c0622b43647b20f2f31e5a2b8fcab6418b3c))
+- *(ci)* Disable caching ./target by [Kristof Mattei](https://github.com/kristof-mattei) in [#232](https://github.com/kristof-mattei/tower-proxy/pull/232) ([`b9452ad`](https://github.com/kristof-mattei/tower-proxy/commit/b9452adde2041cfb056b250b9dc1fe33ff81347b))
+- *(ci)* `warm-up-cache` does not need mold by [Kristof Mattei](https://github.com/kristof-mattei) in [#233](https://github.com/kristof-mattei/tower-proxy/pull/233) ([`b1f29a5`](https://github.com/kristof-mattei/tower-proxy/commit/b1f29a5cf0d51fb9b9d5c86f3a437548832b04e9))
+- *(ci)* Don't cache cargo registry by [Kristof Mattei](https://github.com/kristof-mattei) in [#235](https://github.com/kristof-mattei/tower-proxy/pull/235) ([`4122327`](https://github.com/kristof-mattei/tower-proxy/commit/41223274ed701eafd121660d73c9d77bb073167d))
+- *(ci)* Disable registry caching in crate release by [Kristof Mattei](https://github.com/kristof-mattei) in [#235](https://github.com/kristof-mattei/tower-proxy/pull/235) ([`227ac02`](https://github.com/kristof-mattei/tower-proxy/commit/227ac0201fe4cf8ad8a6f8d5df08c1c369b11df5))
+- *(ci)* Add missing read permissions by [Kristof Mattei](https://github.com/kristof-mattei) in [#236](https://github.com/kristof-mattei/tower-proxy/pull/236) ([`0272238`](https://github.com/kristof-mattei/tower-proxy/commit/027223880c30bf615630839cf7913ba63549b4fd))
+- *(ci)* Retry installing spellcheck, it's sometimes flaky, also disable compile when the HTTP request fails by [Kristof Mattei](https://github.com/kristof-mattei) in [#240](https://github.com/kristof-mattei/tower-proxy/pull/240) ([`1dd49a7`](https://github.com/kristof-mattei/tower-proxy/commit/1dd49a7b7cda4f75ec810e29fdea0c7e7357abd5))
+- *(ci)* Disable asking for funds when installing pnpm by [Kristof Mattei](https://github.com/kristof-mattei) in [#272](https://github.com/kristof-mattei/tower-proxy/pull/272) ([`b661b33`](https://github.com/kristof-mattei/tower-proxy/commit/b661b336aeed70395e1a0a25484b48d88f6d3cb4))
+- *(ci)* Merge the PR based on the branch name, not the url by [Kristof Mattei](https://github.com/kristof-mattei) in [#307](https://github.com/kristof-mattei/tower-proxy/pull/307) ([`b0af60a`](https://github.com/kristof-mattei/tower-proxy/commit/b0af60a01b2f10665e3d2ffaf658fc5e9f4c1cff))
+- *(ci)* Address actionlint by [Kristof Mattei](https://github.com/kristof-mattei) in [#330](https://github.com/kristof-mattei/tower-proxy/pull/330) ([`3d8e464`](https://github.com/kristof-mattei/tower-proxy/commit/3d8e4648ec20159a31b930c0a6a6f39fa5b0eb6e))
+- *(ci)* Poll for the release source tag instead of racing the push retag by [Kristof Mattei](https://github.com/kristof-mattei) in [#331](https://github.com/kristof-mattei/tower-proxy/pull/331) ([`c0be1d5`](https://github.com/kristof-mattei/tower-proxy/commit/c0be1d5486cbb92bf8772e4aff991b4da9861f99))
+- *(ci)* Skip Docker Hub tags that already exist with the expected digest by [Kristof Mattei](https://github.com/kristof-mattei) in [#331](https://github.com/kristof-mattei/tower-proxy/pull/331) ([`784a607`](https://github.com/kristof-mattei/tower-proxy/commit/784a607d54f6872e85ed0fc069377ae347530858))
+- *(ci)* Give untagged container versions a grace period before cleanup by [Kristof Mattei](https://github.com/kristof-mattei) in [#331](https://github.com/kristof-mattei/tower-proxy/pull/331) ([`9ee8d74`](https://github.com/kristof-mattei/tower-proxy/commit/9ee8d74bd0d58c14a23d09343a26efe31527a8b7))
+- *(ci)* Retry the PR number lookup when retagging the build cache by [Kristof Mattei](https://github.com/kristof-mattei) in [#339](https://github.com/kristof-mattei/tower-proxy/pull/339) ([`0d2e88a`](https://github.com/kristof-mattei/tower-proxy/commit/0d2e88a8e91d40e49896be88e8f9d9ecc25ee6ed))
+- *(ci)* Grant issues read so test result comments work in private repos by [Kristof Mattei](https://github.com/kristof-mattei) in [#352](https://github.com/kristof-mattei/tower-proxy/pull/352) ([`d005c4c`](https://github.com/kristof-mattei/tower-proxy/commit/d005c4c7eba096267cbbb1130e652ff6b71797f3))
+- *(ci)* Retry transient `gh api` failures in container cleanup by [Kristof Mattei](https://github.com/kristof-mattei) in [#360](https://github.com/kristof-mattei/tower-proxy/pull/360) ([`7fbd45f`](https://github.com/kristof-mattei/tower-proxy/commit/7fbd45f01ce847d0fcba1ed4ccecef9288360a57))
+- *(deps)* Update rust crate mimalloc to 0.1.52 by [renovate\[bot\]](https://github.com/renovate[bot]) in [#126](https://github.com/kristof-mattei/tower-proxy/pull/126) ([`1890f97`](https://github.com/kristof-mattei/tower-proxy/commit/1890f97240cf108d41c370179666282ebe343759))
+- *(deps)* Pin dependencies by [renovate\[bot\]](https://github.com/renovate[bot]) in [#232](https://github.com/kristof-mattei/tower-proxy/pull/232) ([`6e3faf5`](https://github.com/kristof-mattei/tower-proxy/commit/6e3faf5afa52deaeb3d8539dc6e2f79268559d11))
+- Only update lock file for rust dependencies by [Kristof Mattei](https://github.com/kristof-mattei) in [#220](https://github.com/kristof-mattei/tower-proxy/pull/220) ([`cd505ec`](https://github.com/kristof-mattei/tower-proxy/commit/cd505ec0e1f5a64128cbf64c4437dc9ab1ec882f))
+- `cargo-fmt` does not need cache, and shouldn't try to restore it, worse, it could save a broken cache should `warm-up-cache` fail by [Kristof Mattei](https://github.com/kristof-mattei) in [#232](https://github.com/kristof-mattei/tower-proxy/pull/232) ([`f30035a`](https://github.com/kristof-mattei/tower-proxy/commit/f30035a937be4e0f0ff705beb239c300b7d7c3a4))
+- Remove the `-build` in the cache name by [Kristof Mattei](https://github.com/kristof-mattei) in [#232](https://github.com/kristof-mattei/tower-proxy/pull/232) ([`ec0649f`](https://github.com/kristof-mattei/tower-proxy/commit/ec0649fb55579105c509cadd533d83e0143eb150))
+- Only restore by [Kristof Mattei](https://github.com/kristof-mattei) in [#232](https://github.com/kristof-mattei/tower-proxy/pull/232) ([`cb8f178`](https://github.com/kristof-mattei/tower-proxy/commit/cb8f1786ae3b72f919f13b8a73410ba63c0b2b86))
+- Remove spellcheck reference, no longer needed by [Kristof Mattei](https://github.com/kristof-mattei) in [#307](https://github.com/kristof-mattei/tower-proxy/pull/307) ([`377aef7`](https://github.com/kristof-mattei/tower-proxy/commit/377aef7e488f55e8b6c2ff61e95727a33fb5ce72))
+- Prettier config typescript version by [Kristof Mattei](https://github.com/kristof-mattei) in [#313](https://github.com/kristof-mattei/tower-proxy/pull/313) ([`9a04bc8`](https://github.com/kristof-mattei/tower-proxy/commit/9a04bc814c428efb9b1af82b6395e8a08fb69caa))
+- For markdown, decrease tabwidth by [Kristof Mattei](https://github.com/kristof-mattei) in [#313](https://github.com/kristof-mattei/tower-proxy/pull/313) ([`775286c`](https://github.com/kristof-mattei/tower-proxy/commit/775286c57e10452aa3580f168399f48f50066e40))
+- Actionlint errors by [Kristof Mattei](https://github.com/kristof-mattei) in [#353](https://github.com/kristof-mattei/tower-proxy/pull/353) ([`e38f3c8`](https://github.com/kristof-mattei/tower-proxy/commit/e38f3c8da6c8288fa80963b821eddb728479b2fd))
+- Downgrade request versions above HTTP/1.1 before forwarding by [Kristof Mattei](https://github.com/kristof-mattei) in [#373](https://github.com/kristof-mattei/tower-proxy/pull/373) ([`43a4076`](https://github.com/kristof-mattei/tower-proxy/commit/43a40765b6aeb2edec401ce3519cab13298a4d43))
 
 ### ⚙️ Miscellaneous Tasks
 
-- *(ci)* Long-form options by [Kristof Mattei](https://github.com/kristof-mattei) ([`8cc89ce`](https://github.com/kristof-mattei/tower-proxy/commit/8cc89ce310fd951216ebb9bf5dad46a9eb5b4cab))
-- *(ci)* Create release commits with the api so they're signed by [Kristof Mattei](https://github.com/kristof-mattei) ([`0cacc4c`](https://github.com/kristof-mattei/tower-proxy/commit/0cacc4cfff7e3e44eaaa27a9fcdf0d7006720c8b))
-- *(ci)* Let release runs finish and clean up stranded branches by [Kristof Mattei](https://github.com/kristof-mattei) ([`09c302f`](https://github.com/kristof-mattei/tower-proxy/commit/09c302fef81815f523c7a8fa2b849b02222d3bdc))
-- *(ci)* Pass the github token to git-cliff via the environment by [Kristof Mattei](https://github.com/kristof-mattei) ([`73fe1c0`](https://github.com/kristof-mattei/tower-proxy/commit/73fe1c0d32e7de5d97b90a7ee7433ef7edb75959))
-- *(ci)* Only mark stable releases as latest by [Kristof Mattei](https://github.com/kristof-mattei) ([`357e974`](https://github.com/kristof-mattei/tower-proxy/commit/357e974a1e321345048fc53d805da083c191149e))
-- *(ci)* Update the release PR body via the rest api by [Kristof Mattei](https://github.com/kristof-mattei) ([`0358506`](https://github.com/kristof-mattei/tower-proxy/commit/035850687f39ce852128a059f83f596cba9fab40))
-- *(ci)* Upload images sequentially by [Kristof Mattei](https://github.com/kristof-mattei) ([`128f6d4`](https://github.com/kristof-mattei/tower-proxy/commit/128f6d4a0436cec8aeba4754262307ff0274b9df))
-- *(ci)* Ignore all untracked files via git by [Kristof Mattei](https://github.com/kristof-mattei) ([`5957a74`](https://github.com/kristof-mattei/tower-proxy/commit/5957a7462d32571f4a58d53588086dccc1d410df))
-- *(ci)* Tighten permissions by [Kristof Mattei](https://github.com/kristof-mattei) ([`df43ce0`](https://github.com/kristof-mattei/tower-proxy/commit/df43ce0e669655ee4e11a512a5918eb10f557813))
-- *(ci)* Actionlint by [Kristof Mattei](https://github.com/kristof-mattei) ([`729f415`](https://github.com/kristof-mattei/tower-proxy/commit/729f41554cab0e3b67a2ffc53f46f3bf8b55ec22))
-- *(ci)* We don't have python actions by [Kristof Mattei](https://github.com/kristof-mattei) ([`91ee78b`](https://github.com/kristof-mattei/tower-proxy/commit/91ee78b23869880c9bacb6cecff58559cbb31afd))
-- *(ci)* Use git-cliff for conventional-commit validation, dropping cocogitto by [Kristof Mattei](https://github.com/kristof-mattei) ([`bfa5602`](https://github.com/kristof-mattei/tower-proxy/commit/bfa5602da15f82b6cb96ce09a92ee69c3e3b973d))
-- *(ci)* Limit linting to commits in this PR by [Kristof Mattei](https://github.com/kristof-mattei) ([`8127689`](https://github.com/kristof-mattei/tower-proxy/commit/8127689917ff740aa31b0869a623cb0caf3892b0))
-- *(ci)* Create fake version-bump patch to build locally by [Kristof Mattei](https://github.com/kristof-mattei) ([`acebe1b`](https://github.com/kristof-mattei/tower-proxy/commit/acebe1b114af910b7d02ff73045345456c46c17c))
-- *(ci)* Pin ubuntu runner image by [Kristof Mattei](https://github.com/kristof-mattei) ([`9eb5dc0`](https://github.com/kristof-mattei/tower-proxy/commit/9eb5dc0f429dd33e486282c4d640f2d690053962))
-- *(lint)* Enforce strict conventional commit subjects by [Kristof Mattei](https://github.com/kristof-mattei) ([`7181ba2`](https://github.com/kristof-mattei/tower-proxy/commit/7181ba2ac14778b62bd992b09023f4e0d73d9b1f))
-- *(release)* Truncate bodies by characters instead of bytes by [Kristof Mattei](https://github.com/kristof-mattei) ([`f46b4c4`](https://github.com/kristof-mattei/tower-proxy/commit/f46b4c47f38fcab04c749b7219f25302c895259b))
-- No spellcheck when pushing to main by [Kristof Mattei](https://github.com/kristof-mattei) ([`5673dc7`](https://github.com/kristof-mattei/tower-proxy/commit/5673dc71fefb3871eae7c6efe6de3bf25c853731))
-- Node v26 and pnpm 11.2.2 by [Kristof Mattei](https://github.com/kristof-mattei) ([`16139f7`](https://github.com/kristof-mattei/tower-proxy/commit/16139f7f5ad75af955e9cb7cce9a5968d478ee04))
-- Enable `as_conversions` lint by [Kristof Mattei](https://github.com/kristof-mattei) ([`3bfb7bb`](https://github.com/kristof-mattei/tower-proxy/commit/3bfb7bb6d1a60f11ecfa7c46b7b6f3d5f4e795a0))
-- Fix botched merge by [Kristof Mattei](https://github.com/kristof-mattei) ([`fc70370`](https://github.com/kristof-mattei/tower-proxy/commit/fc70370a95176ff6826926be73394cdd2e0359ac))
-- Mandate `pretty_assertions::assert_matches` over `std` version by [Kristof Mattei](https://github.com/kristof-mattei) ([`d5e030c`](https://github.com/kristof-mattei/tower-proxy/commit/d5e030cf9a767a50b2c10ad5eac80bf2257c49ab))
-- Tasks.json should not be executable by [Kristof Mattei](https://github.com/kristof-mattei) ([`5527290`](https://github.com/kristof-mattei/tower-proxy/commit/552729080cf37c4ef92e90228e73971c42540bd9))
-- Missing codeql.yml permission by [Kristof Mattei](https://github.com/kristof-mattei) ([`760bd59`](https://github.com/kristof-mattei/tower-proxy/commit/760bd592b94e4b01b2220f40a96ff8430a312015))
-- Missing attestation permission by [Kristof Mattei](https://github.com/kristof-mattei) ([`babe2a3`](https://github.com/kristof-mattei/tower-proxy/commit/babe2a3c30a87c76a47a9429c24330ab8fb09859))
-- Ban more macros by [Kristof Mattei](https://github.com/kristof-mattei) ([`602457a`](https://github.com/kristof-mattei/tower-proxy/commit/602457a4d5bcd65f5214d48e5601836041bebc0f))
-- Don't pin dependencies, we want semver for this library by [Kristof Mattei](https://github.com/kristof-mattei) ([`e79dde6`](https://github.com/kristof-mattei/tower-proxy/commit/e79dde696ba9004cfce13fc56b6bd23a32f692c5))
-- Cspell by [Kristof Mattei](https://github.com/kristof-mattei) ([`9f5797a`](https://github.com/kristof-mattei/tower-proxy/commit/9f5797a16adf5f2880b5bbdea2827ad7cf465688))
-- Remove copilot instructions as copilot is now behind a paywall by [Kristof Mattei](https://github.com/kristof-mattei) ([`8a34ae2`](https://github.com/kristof-mattei/tower-proxy/commit/8a34ae290dfdb5ddf5d2b73eeca90a14146f3e9b))
-- Switch to new crate update policy by [Kristof Mattei](https://github.com/kristof-mattei) ([`0762864`](https://github.com/kristof-mattei/tower-proxy/commit/07628641111a9d4b69ae02e687a2e97a93ff3a4e))
-- Remove unused word by [Kristof Mattei](https://github.com/kristof-mattei) ([`4cf5b2d`](https://github.com/kristof-mattei/tower-proxy/commit/4cf5b2dbd13e7d5f8143634ffaa773f10175141c))
-- Update dictionary by [Kristof Mattei](https://github.com/kristof-mattei) ([`e7f3adf`](https://github.com/kristof-mattei/tower-proxy/commit/e7f3adf73bd90fcf5c8312052e247aafa3bb5dea))
-- Ban `time::Duration`, it's deprecated by [Kristof Mattei](https://github.com/kristof-mattei) ([`85e4aa2`](https://github.com/kristof-mattei/tower-proxy/commit/85e4aa2f6e7543a9467aca468d0425c3241fe788))
-- Editorconfig parser doesn't understand comments after statement by [Kristof Mattei](https://github.com/kristof-mattei) ([`93857d2`](https://github.com/kristof-mattei/tower-proxy/commit/93857d2415a9f1e9aaf91f2ab374604a2d56b0ff))
-- Reset permissions in all-done by [Kristof Mattei](https://github.com/kristof-mattei) ([`309ccc2`](https://github.com/kristof-mattei/tower-proxy/commit/309ccc2e1ddf497ba29169daae21b4c210dd927b))
-- The aggregator should not be allowed to read anything by [Kristof Mattei](https://github.com/kristof-mattei) ([`cea3733`](https://github.com/kristof-mattei/tower-proxy/commit/cea373369aed7f97161816dd505df8535c2fedc4))
-- Update dictionary by [Kristof Mattei](https://github.com/kristof-mattei) ([`7d8dfb3`](https://github.com/kristof-mattei/tower-proxy/commit/7d8dfb3132bff15ec3d5f0a8f79279fcceb0a5a7))
-- Compute version bump offline with git-cliff by [Kristof Mattei](https://github.com/kristof-mattei) ([`5fd481c`](https://github.com/kristof-mattei/tower-proxy/commit/5fd481c61d030d20bdcaa26f2cdd1aaf8db607f2))
-- Pass `--all-features` in `generate-test-report.sh` by [Kristof Mattei](https://github.com/kristof-mattei) ([`16b162a`](https://github.com/kristof-mattei/tower-proxy/commit/16b162ab665208b514e43270457bdf66db5f01c8))
+- *(ci)* Long-form options by [Kristof Mattei](https://github.com/kristof-mattei) in [#280](https://github.com/kristof-mattei/tower-proxy/pull/280) ([`8cc89ce`](https://github.com/kristof-mattei/tower-proxy/commit/8cc89ce310fd951216ebb9bf5dad46a9eb5b4cab))
+- *(ci)* Create release commits with the api so they're signed by [Kristof Mattei](https://github.com/kristof-mattei) in [#322](https://github.com/kristof-mattei/tower-proxy/pull/322) ([`0cacc4c`](https://github.com/kristof-mattei/tower-proxy/commit/0cacc4cfff7e3e44eaaa27a9fcdf0d7006720c8b))
+- *(ci)* Let release runs finish and clean up stranded branches by [Kristof Mattei](https://github.com/kristof-mattei) in [#322](https://github.com/kristof-mattei/tower-proxy/pull/322) ([`09c302f`](https://github.com/kristof-mattei/tower-proxy/commit/09c302fef81815f523c7a8fa2b849b02222d3bdc))
+- *(ci)* Pass the github token to git-cliff via the environment by [Kristof Mattei](https://github.com/kristof-mattei) in [#322](https://github.com/kristof-mattei/tower-proxy/pull/322) ([`73fe1c0`](https://github.com/kristof-mattei/tower-proxy/commit/73fe1c0d32e7de5d97b90a7ee7433ef7edb75959))
+- *(ci)* Only mark stable releases as latest by [Kristof Mattei](https://github.com/kristof-mattei) in [#322](https://github.com/kristof-mattei/tower-proxy/pull/322) ([`357e974`](https://github.com/kristof-mattei/tower-proxy/commit/357e974a1e321345048fc53d805da083c191149e))
+- *(ci)* Update the release PR body via the rest api by [Kristof Mattei](https://github.com/kristof-mattei) in [#330](https://github.com/kristof-mattei/tower-proxy/pull/330) ([`0358506`](https://github.com/kristof-mattei/tower-proxy/commit/035850687f39ce852128a059f83f596cba9fab40))
+- *(ci)* Upload images sequentially by [Kristof Mattei](https://github.com/kristof-mattei) in [#330](https://github.com/kristof-mattei/tower-proxy/pull/330) ([`128f6d4`](https://github.com/kristof-mattei/tower-proxy/commit/128f6d4a0436cec8aeba4754262307ff0274b9df))
+- *(ci)* Ignore all untracked files via git by [Kristof Mattei](https://github.com/kristof-mattei) in [#352](https://github.com/kristof-mattei/tower-proxy/pull/352) ([`5957a74`](https://github.com/kristof-mattei/tower-proxy/commit/5957a7462d32571f4a58d53588086dccc1d410df))
+- *(ci)* Tighten permissions by [Kristof Mattei](https://github.com/kristof-mattei) in [#352](https://github.com/kristof-mattei/tower-proxy/pull/352) ([`df43ce0`](https://github.com/kristof-mattei/tower-proxy/commit/df43ce0e669655ee4e11a512a5918eb10f557813))
+- *(ci)* Actionlint by [Kristof Mattei](https://github.com/kristof-mattei) in [#353](https://github.com/kristof-mattei/tower-proxy/pull/353) ([`729f415`](https://github.com/kristof-mattei/tower-proxy/commit/729f41554cab0e3b67a2ffc53f46f3bf8b55ec22))
+- *(ci)* We don't have python actions by [Kristof Mattei](https://github.com/kristof-mattei) in [#353](https://github.com/kristof-mattei/tower-proxy/pull/353) ([`91ee78b`](https://github.com/kristof-mattei/tower-proxy/commit/91ee78b23869880c9bacb6cecff58559cbb31afd))
+- *(ci)* Use git-cliff for conventional-commit validation, dropping cocogitto by [Kristof Mattei](https://github.com/kristof-mattei) in [#360](https://github.com/kristof-mattei/tower-proxy/pull/360) ([`bfa5602`](https://github.com/kristof-mattei/tower-proxy/commit/bfa5602da15f82b6cb96ce09a92ee69c3e3b973d))
+- *(ci)* Limit linting to commits in this PR by [Kristof Mattei](https://github.com/kristof-mattei) in [#360](https://github.com/kristof-mattei/tower-proxy/pull/360) ([`8127689`](https://github.com/kristof-mattei/tower-proxy/commit/8127689917ff740aa31b0869a623cb0caf3892b0))
+- *(ci)* Create fake version-bump patch to build locally by [Kristof Mattei](https://github.com/kristof-mattei) in [#371](https://github.com/kristof-mattei/tower-proxy/pull/371) ([`acebe1b`](https://github.com/kristof-mattei/tower-proxy/commit/acebe1b114af910b7d02ff73045345456c46c17c))
+- *(ci)* Pin ubuntu runner image by [Kristof Mattei](https://github.com/kristof-mattei) in [#371](https://github.com/kristof-mattei/tower-proxy/pull/371) ([`9eb5dc0`](https://github.com/kristof-mattei/tower-proxy/commit/9eb5dc0f429dd33e486282c4d640f2d690053962))
+- *(lint)* Enforce strict conventional commit subjects by [Kristof Mattei](https://github.com/kristof-mattei) in [#360](https://github.com/kristof-mattei/tower-proxy/pull/360) ([`7181ba2`](https://github.com/kristof-mattei/tower-proxy/commit/7181ba2ac14778b62bd992b09023f4e0d73d9b1f))
+- *(release)* Truncate bodies by characters instead of bytes by [Kristof Mattei](https://github.com/kristof-mattei) in [#360](https://github.com/kristof-mattei/tower-proxy/pull/360) ([`f46b4c4`](https://github.com/kristof-mattei/tower-proxy/commit/f46b4c47f38fcab04c749b7219f25302c895259b))
+- No spellcheck when pushing to main by [Kristof Mattei](https://github.com/kristof-mattei) in [#71](https://github.com/kristof-mattei/tower-proxy/pull/71) ([`5673dc7`](https://github.com/kristof-mattei/tower-proxy/commit/5673dc71fefb3871eae7c6efe6de3bf25c853731))
+- Node v26 and pnpm 11.2.2 by [Kristof Mattei](https://github.com/kristof-mattei) in [#114](https://github.com/kristof-mattei/tower-proxy/pull/114) ([`16139f7`](https://github.com/kristof-mattei/tower-proxy/commit/16139f7f5ad75af955e9cb7cce9a5968d478ee04))
+- Enable `as_conversions` lint by [Kristof Mattei](https://github.com/kristof-mattei) in [#126](https://github.com/kristof-mattei/tower-proxy/pull/126) ([`3bfb7bb`](https://github.com/kristof-mattei/tower-proxy/commit/3bfb7bb6d1a60f11ecfa7c46b7b6f3d5f4e795a0))
+- Fix botched merge by [Kristof Mattei](https://github.com/kristof-mattei) in [#126](https://github.com/kristof-mattei/tower-proxy/pull/126) ([`fc70370`](https://github.com/kristof-mattei/tower-proxy/commit/fc70370a95176ff6826926be73394cdd2e0359ac))
+- Mandate `pretty_assertions::assert_matches` over `std` version by [Kristof Mattei](https://github.com/kristof-mattei) in [#142](https://github.com/kristof-mattei/tower-proxy/pull/142) ([`d5e030c`](https://github.com/kristof-mattei/tower-proxy/commit/d5e030cf9a767a50b2c10ad5eac80bf2257c49ab))
+- Tasks.json should not be executable by [Kristof Mattei](https://github.com/kristof-mattei) in [#203](https://github.com/kristof-mattei/tower-proxy/pull/203) ([`5527290`](https://github.com/kristof-mattei/tower-proxy/commit/552729080cf37c4ef92e90228e73971c42540bd9))
+- Missing codeql.yml permission by [Kristof Mattei](https://github.com/kristof-mattei) in [#236](https://github.com/kristof-mattei/tower-proxy/pull/236) ([`760bd59`](https://github.com/kristof-mattei/tower-proxy/commit/760bd592b94e4b01b2220f40a96ff8430a312015))
+- Missing attestation permission by [Kristof Mattei](https://github.com/kristof-mattei) in [#236](https://github.com/kristof-mattei/tower-proxy/pull/236) ([`babe2a3`](https://github.com/kristof-mattei/tower-proxy/commit/babe2a3c30a87c76a47a9429c24330ab8fb09859))
+- Ban more macros by [Kristof Mattei](https://github.com/kristof-mattei) in [#243](https://github.com/kristof-mattei/tower-proxy/pull/243) ([`602457a`](https://github.com/kristof-mattei/tower-proxy/commit/602457a4d5bcd65f5214d48e5601836041bebc0f))
+- Don't pin dependencies, we want semver for this library by [Kristof Mattei](https://github.com/kristof-mattei) in [#273](https://github.com/kristof-mattei/tower-proxy/pull/273) ([`e79dde6`](https://github.com/kristof-mattei/tower-proxy/commit/e79dde696ba9004cfce13fc56b6bd23a32f692c5))
+- Cspell by [Kristof Mattei](https://github.com/kristof-mattei) in [#280](https://github.com/kristof-mattei/tower-proxy/pull/280) ([`9f5797a`](https://github.com/kristof-mattei/tower-proxy/commit/9f5797a16adf5f2880b5bbdea2827ad7cf465688))
+- Remove copilot instructions as copilot is now behind a paywall by [Kristof Mattei](https://github.com/kristof-mattei) in [#313](https://github.com/kristof-mattei/tower-proxy/pull/313) ([`8a34ae2`](https://github.com/kristof-mattei/tower-proxy/commit/8a34ae290dfdb5ddf5d2b73eeca90a14146f3e9b))
+- Switch to new crate update policy by [Kristof Mattei](https://github.com/kristof-mattei) in [#328](https://github.com/kristof-mattei/tower-proxy/pull/328) ([`0762864`](https://github.com/kristof-mattei/tower-proxy/commit/07628641111a9d4b69ae02e687a2e97a93ff3a4e))
+- Remove unused word by [Kristof Mattei](https://github.com/kristof-mattei) in [#330](https://github.com/kristof-mattei/tower-proxy/pull/330) ([`4cf5b2d`](https://github.com/kristof-mattei/tower-proxy/commit/4cf5b2dbd13e7d5f8143634ffaa773f10175141c))
+- Update dictionary by [Kristof Mattei](https://github.com/kristof-mattei) in [#330](https://github.com/kristof-mattei/tower-proxy/pull/330) ([`e7f3adf`](https://github.com/kristof-mattei/tower-proxy/commit/e7f3adf73bd90fcf5c8312052e247aafa3bb5dea))
+- Ban `time::Duration`, it's deprecated by [Kristof Mattei](https://github.com/kristof-mattei) in [#341](https://github.com/kristof-mattei/tower-proxy/pull/341) ([`85e4aa2`](https://github.com/kristof-mattei/tower-proxy/commit/85e4aa2f6e7543a9467aca468d0425c3241fe788))
+- Editorconfig parser doesn't understand comments after statement by [Kristof Mattei](https://github.com/kristof-mattei) in [#352](https://github.com/kristof-mattei/tower-proxy/pull/352) ([`93857d2`](https://github.com/kristof-mattei/tower-proxy/commit/93857d2415a9f1e9aaf91f2ab374604a2d56b0ff))
+- Reset permissions in all-done by [Kristof Mattei](https://github.com/kristof-mattei) in [#352](https://github.com/kristof-mattei/tower-proxy/pull/352) ([`309ccc2`](https://github.com/kristof-mattei/tower-proxy/commit/309ccc2e1ddf497ba29169daae21b4c210dd927b))
+- The aggregator should not be allowed to read anything by [Kristof Mattei](https://github.com/kristof-mattei) in [#353](https://github.com/kristof-mattei/tower-proxy/pull/353) ([`cea3733`](https://github.com/kristof-mattei/tower-proxy/commit/cea373369aed7f97161816dd505df8535c2fedc4))
+- Update dictionary by [Kristof Mattei](https://github.com/kristof-mattei) in [#353](https://github.com/kristof-mattei/tower-proxy/pull/353) ([`7d8dfb3`](https://github.com/kristof-mattei/tower-proxy/commit/7d8dfb3132bff15ec3d5f0a8f79279fcceb0a5a7))
+- Compute version bump offline with git-cliff by [Kristof Mattei](https://github.com/kristof-mattei) in [#360](https://github.com/kristof-mattei/tower-proxy/pull/360) ([`5fd481c`](https://github.com/kristof-mattei/tower-proxy/commit/5fd481c61d030d20bdcaa26f2cdd1aaf8db607f2))
+- Pass `--all-features` in `generate-test-report.sh` by [Kristof Mattei](https://github.com/kristof-mattei) in [#371](https://github.com/kristof-mattei/tower-proxy/pull/371) ([`16b162a`](https://github.com/kristof-mattei/tower-proxy/commit/16b162ab665208b514e43270457bdf66db5f01c8))
 
 ### 💼 Other
 
-- Generate SBOM & provenance attestations, embedding the actual crate list via cargo-auditable by [Kristof Mattei](https://github.com/kristof-mattei) ([`7069ac7`](https://github.com/kristof-mattei/tower-proxy/commit/7069ac7c50b8a9c3eab63e1b31ebf77164141d7c))
+- Generate SBOM & provenance attestations, embedding the actual crate list via cargo-auditable by [Kristof Mattei](https://github.com/kristof-mattei) in [#330](https://github.com/kristof-mattei/tower-proxy/pull/330) ([`7069ac7`](https://github.com/kristof-mattei/tower-proxy/commit/7069ac7c50b8a9c3eab63e1b31ebf77164141d7c))
 ## [0.9.0](https://github.com/kristof-mattei/tower-proxy/compare/v0.8.0..v0.9.0) - 2026-04-28
 
 ### 🚀 Features
 
-- Checkbox to allow for auto-merging a release PR by [Kristof Mattei](https://github.com/kristof-mattei) ([`8b67c89`](https://github.com/kristof-mattei/tower-proxy/commit/8b67c89b30a8d6b3d4822110734fa4497caabe28))
+- Checkbox to allow for auto-merging a release PR by [Kristof Mattei](https://github.com/kristof-mattei) in [#45](https://github.com/kristof-mattei/tower-proxy/pull/45) ([`8b67c89`](https://github.com/kristof-mattei/tower-proxy/commit/8b67c89b30a8d6b3d4822110734fa4497caabe28))
 
 ### 🐛 Bug Fixes
 
-- *(deps)* `mimalloc` by default now is v3, removing flag by [Kristof Mattei](https://github.com/kristof-mattei) ([`c0fdb8a`](https://github.com/kristof-mattei/tower-proxy/commit/c0fdb8aa5fae0dd08bcfb2441388bd458dd23a0c))
-- *(deps)* Update rust crate mimalloc to 0.1.50 by [renovate\[bot\]](https://github.com/renovate[bot]) ([`f488e9c`](https://github.com/kristof-mattei/tower-proxy/commit/f488e9c023782304221631029603e77be7779648))
-- Add examples by [Kristof Mattei](https://github.com/kristof-mattei) ([`55a5292`](https://github.com/kristof-mattei/tower-proxy/commit/55a5292ca689ed6e0104979b5c538e5f05fd26ac))
-- Disable plugins by [Kristof Mattei](https://github.com/kristof-mattei) ([`3725751`](https://github.com/kristof-mattei/tower-proxy/commit/37257510cce405e0426a57c6e76ec53d73454c91))
+- *(deps)* `mimalloc` by default now is v3, removing flag by [Kristof Mattei](https://github.com/kristof-mattei) in [#25](https://github.com/kristof-mattei/tower-proxy/pull/25) ([`c0fdb8a`](https://github.com/kristof-mattei/tower-proxy/commit/c0fdb8aa5fae0dd08bcfb2441388bd458dd23a0c))
+- *(deps)* Update rust crate mimalloc to 0.1.50 by [renovate\[bot\]](https://github.com/renovate[bot]) in [#34](https://github.com/kristof-mattei/tower-proxy/pull/34) ([`f488e9c`](https://github.com/kristof-mattei/tower-proxy/commit/f488e9c023782304221631029603e77be7779648))
+- Add examples by [Kristof Mattei](https://github.com/kristof-mattei) in [#7](https://github.com/kristof-mattei/tower-proxy/pull/7) ([`55a5292`](https://github.com/kristof-mattei/tower-proxy/commit/55a5292ca689ed6e0104979b5c538e5f05fd26ac))
+- Disable plugins by [Kristof Mattei](https://github.com/kristof-mattei) in [#16](https://github.com/kristof-mattei/tower-proxy/pull/16) ([`3725751`](https://github.com/kristof-mattei/tower-proxy/commit/37257510cce405e0426a57c6e76ec53d73454c91))
 
 ### ⚙️ Miscellaneous Tasks
 
-- *(release)* Link in release proposal now points to sha as tag doesn't exist yet by [Kristof Mattei](https://github.com/kristof-mattei) ([`f2bcfc8`](https://github.com/kristof-mattei/tower-proxy/commit/f2bcfc8ed61488c9863b26533432becd6e7267df))
-- Move to keep track by [Kristof Mattei](https://github.com/kristof-mattei) ([`ecfe637`](https://github.com/kristof-mattei/tower-proxy/commit/ecfe6378af14113223b780440687308c1f2baa0c))
-- Restore by [Kristof Mattei](https://github.com/kristof-mattei) ([`fc7f1ff`](https://github.com/kristof-mattei/tower-proxy/commit/fc7f1ff4756e31778ddd535c594c7018acc89744))
+- *(release)* Link in release proposal now points to sha as tag doesn't exist yet by [Kristof Mattei](https://github.com/kristof-mattei) in [#19](https://github.com/kristof-mattei/tower-proxy/pull/19) ([`f2bcfc8`](https://github.com/kristof-mattei/tower-proxy/commit/f2bcfc8ed61488c9863b26533432becd6e7267df))
+- Move to keep track by [Kristof Mattei](https://github.com/kristof-mattei) in [#34](https://github.com/kristof-mattei/tower-proxy/pull/34) ([`ecfe637`](https://github.com/kristof-mattei/tower-proxy/commit/ecfe6378af14113223b780440687308c1f2baa0c))
+- Restore by [Kristof Mattei](https://github.com/kristof-mattei) in [#34](https://github.com/kristof-mattei/tower-proxy/pull/34) ([`fc7f1ff`](https://github.com/kristof-mattei/tower-proxy/commit/fc7f1ff4756e31778ddd535c594c7018acc89744))
 ## [0.8.0] - 2026-04-15
 
 ### 🚀 Features
@@ -946,5 +956,5 @@
 - Sort tags by creation time by [Kristof Mattei](https://github.com/kristof-mattei) ([`39ce04b`](https://github.com/kristof-mattei/tower-proxy/commit/39ce04bd2b02ef17d869c2828bf3e641854a25b1))
 - Fix fmt by [Kristof Mattei](https://github.com/kristof-mattei) ([`1c63af5`](https://github.com/kristof-mattei/tower-proxy/commit/1c63af585079ee98e0b241fc6683c31982159106))
 - Recover secret by [Kristof Mattei](https://github.com/kristof-mattei) ([`7c91a13`](https://github.com/kristof-mattei/tower-proxy/commit/7c91a135c7934f601a9661a7ba96b13aac182b8f))
-- Set name by [Kristof Mattei](https://github.com/kristof-mattei) ([`57d0694`](https://github.com/kristof-mattei/tower-proxy/commit/57d0694da7a49c15cc4a659f556a3fb4cdfafca9))
+- Set name by [Kristof Mattei](https://github.com/kristof-mattei) in [#1](https://github.com/kristof-mattei/tower-proxy/pull/1) ([`57d0694`](https://github.com/kristof-mattei/tower-proxy/commit/57d0694da7a49c15cc4a659f556a3fb4cdfafca9))
 <!-- generated by git-cliff -->

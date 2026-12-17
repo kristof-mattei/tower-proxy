@@ -372,27 +372,39 @@ jobs:
 
           - *set_up_sccache
 
-      - name: Install cargo-minimal-versions and cargo-hack
+      - name: Install nightly toolchain
+        shell: bash
+        run: |
+          rustup toolchain install nightly --profile minimal
+
+      - name: Install cargo-hack
         uses: taiki-e/install-action@v2.91.3
         with:
-          tool: cargo-hack,cargo-minimal-versions
+          tool: cargo-hack
 
-      - name: Check with minimal versions (default features)
+      - name: Check with minimal versions
         shell: bash
         run: |
-          cargo minimal-versions check --locked --workspace
+          cargo hack --remove-dev-deps --workspace
+          cargo +nightly update -Z minimal-versions
 
-      - name: Check with minimal versions (all features)
-        shell: bash
-        run: |
+          # `openssl` 0.10.35 is the first release with OpenSSL 3 support
+          cargo update --package openssl --precise 0.10.35
+
+          cargo hack check --locked --workspace
+
           # shellcheck disable=SC2086 # CARGO_FEATURES can contain more than one flag
-          cargo minimal-versions check ${CARGO_FEATURES} --locked --workspace
+          cargo hack check ${CARGO_FEATURES} --locked --workspace
+
+          git restore Cargo.toml Cargo.lock
 
       - name: Test with direct minimal versions
         shell: bash
         run: |
+          cargo +nightly update -Z direct-minimal-versions
+
           # shellcheck disable=SC2086 # CARGO_FEATURES can contain more than one flag
-          cargo minimal-versions test --direct ${CARGO_FEATURES} --all-targets --locked --workspace
+          cargo test ${CARGO_FEATURES} --all-targets --locked --workspace
 
   cargo-semver-checks-baseline:
     name: Calculate the semver-checks baseline

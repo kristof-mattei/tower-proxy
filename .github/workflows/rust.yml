@@ -388,8 +388,9 @@ jobs:
           cargo hack --remove-dev-deps --workspace
           cargo +nightly update -Z minimal-versions
 
-          # `openssl` 0.10.35 is the first release with OpenSSL 3 support
+          # `openssl` 0.10.35 and `openssl-sys` 0.9.64 are the first releases with OpenSSL 3 support
           cargo update --package openssl --precise 0.10.35
+          cargo update --package openssl-sys --precise 0.9.64
 
           cargo hack check --locked --workspace
 

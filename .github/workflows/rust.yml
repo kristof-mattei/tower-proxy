@@ -377,20 +377,36 @@ jobs:
         run: |
           rustup toolchain install nightly --profile minimal
 
-      - name: Resolve direct dependencies to their minimal versions
-        shell: bash
-        run: |
-          cargo +nightly update -Z direct-minimal-versions
+      - name: Install cargo-hack
+        uses: taiki-e/install-action@v2.91.3
+        with:
+          tool: cargo-hack
 
       - name: Check with minimal versions
         shell: bash
         run: |
-          # shellcheck disable=SC2086 # CARGO_FEATURES can contain more than one flag
-          cargo check ${CARGO_FEATURES} --all-targets --locked --workspace
+          cargo hack --remove-dev-deps --workspace
+          cargo +nightly update -Z minimal-versions
 
-      - name: Test with minimal versions
+          # `openssl` 0.10.35 and `openssl-sys` 0.9.64 are the first releases with OpenSSL 3 support
+          cargo update --package openssl --precise 0.10.35
+          cargo update --package openssl-sys --precise 0.9.64
+
+          # `axum` 0.8.6 depends on `serde_core` 1.0.221, and `serde` before 1.0.221 has other `Serialize` and `Deserialize` traits
+          cargo update --package serde --precise 1.0.221
+
+          cargo hack check --locked --workspace
+
+          # shellcheck disable=SC2086 # CARGO_FEATURES can contain more than one flag
+          cargo hack check ${CARGO_FEATURES} --locked --workspace
+
+          git restore Cargo.toml Cargo.lock
+
+      - name: Test with direct minimal versions
         shell: bash
         run: |
+          cargo +nightly update -Z direct-minimal-versions
+
           # shellcheck disable=SC2086 # CARGO_FEATURES can contain more than one flag
           cargo test ${CARGO_FEATURES} --all-targets --locked --workspace
 

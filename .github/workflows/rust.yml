@@ -372,27 +372,27 @@ jobs:
 
           - *set_up_sccache
 
-      - name: Install nightly toolchain
+      - name: Install cargo-minimal-versions and cargo-hack
+        uses: taiki-e/install-action@v2.91.3
+        with:
+          tool: cargo-hack,cargo-minimal-versions
+
+      - name: Check with minimal versions (default features)
         shell: bash
         run: |
-          rustup toolchain install nightly --profile minimal
+          cargo minimal-versions check --locked --workspace
 
-      - name: Resolve direct dependencies to their minimal versions
-        shell: bash
-        run: |
-          cargo +nightly update -Z direct-minimal-versions
-
-      - name: Check with minimal versions
+      - name: Check with minimal versions (all features)
         shell: bash
         run: |
           # shellcheck disable=SC2086 # CARGO_FEATURES can contain more than one flag
-          cargo check ${CARGO_FEATURES} --all-targets --locked --workspace
+          cargo minimal-versions check ${CARGO_FEATURES} --locked --workspace
 
-      - name: Test with minimal versions
+      - name: Test with direct minimal versions
         shell: bash
         run: |
           # shellcheck disable=SC2086 # CARGO_FEATURES can contain more than one flag
-          cargo test ${CARGO_FEATURES} --all-targets --locked --workspace
+          cargo minimal-versions test --direct ${CARGO_FEATURES} --all-targets --locked --workspace
 
   cargo-semver-checks-baseline:
     name: Calculate the semver-checks baseline

@@ -26,7 +26,7 @@ workflows:
         - 'docker/setup-qemu-action@v4.4.0'
         - 'dorny/paths-filter@v4.0.3'
         - 'mozilla-actions/sccache-action@v0.0.11'
-        - 'oras-project/setup-oras@v2.0.4'
+        - 'oras-project/setup-oras@v2.0.5'
         - 'pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115'
         - 'rui314/setup-mold@v1'
         - 'taiki-e/install-action@v2.91.3'
@@ -45,7 +45,7 @@ workflows:
         - 'taiki-e/install-action@v2.91.3'
     '.github/workflows/graduate-release.yml':
         - 'actions/checkout@v7.0.1'
-        - 'oras-project/setup-oras@v2.0.4'
+        - 'oras-project/setup-oras@v2.0.5'
         - 'taiki-e/install-action@v2.91.3'
     '.github/workflows/lint-commits.yml':
         - 'actions/checkout@v7.0.1'
@@ -78,14 +78,14 @@ workflows:
         - 'docker/metadata-action@v6.2.0'
         - 'docker/setup-buildx-action@v4.4.1'
         - 'docker/setup-docker-action@v5.8.0'
-        - 'oras-project/setup-oras@v2.0.4'
+        - 'oras-project/setup-oras@v2.0.5'
     '.github/workflows/retag-containers-after-release.yml':
         - 'actions/attest@v4.2.2'
         - 'docker/login-action@v4.8.0'
         - 'docker/metadata-action@v6.2.0'
         - 'docker/setup-buildx-action@v4.4.1'
         - 'docker/setup-docker-action@v5.8.0'
-        - 'oras-project/setup-oras@v2.0.4'
+        - 'oras-project/setup-oras@v2.0.5'
     '.github/workflows/rust.yml':
         - 'actions-rs-plus/clippy-check@v2.8.1'
         - 'actions/checkout@v7.0.1'
@@ -214,9 +214,9 @@ dependencies:
         commit: 'sha1-fc920bf0ec8de6ee65d409111f7ec508035751ba'
         owner_id: 127126567
         repo_id: 586802280
-    'oras-project/setup-oras@v2.0.4':
-        ref: 'v2.0.4'
-        commit: 'sha1-ac735097e22fe643015b0d19645f7c9a69942128'
+    'oras-project/setup-oras@v2.0.5':
+        ref: 'v2.0.5'
+        commit: 'sha1-7aaaa39a92a58d993bf61fb110ec1fe52ce4b965'
         owner_id: 81890686
         repo_id: 590286646
     'pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115':

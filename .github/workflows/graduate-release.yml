@@ -202,7 +202,7 @@ jobs:
       needs.graduate.outputs.finalized == 'false'
     steps:
       - name: Set up ORAS
-        uses: oras-project/setup-oras@v2.0.4
+        uses: oras-project/setup-oras@v2.0.5
 
       - name: Set full deb artifact name
         shell: bash

@@ -91,7 +91,7 @@ jobs:
       github.event_name == 'pull_request' &&
       fromJSON(needs.changes.outputs.rust) == true
     env:
-      # Renovate updates this nightly
+      # must match `matchStrings` in `renovate.json`
       TOOLCHAIN: "nightly-2026-12-17"
     steps:
       - *checkout

@@ -90,6 +90,9 @@ jobs:
     if: |
       github.event_name == 'pull_request' &&
       fromJSON(needs.changes.outputs.rust) == true
+    env:
+      # Renovate updates this nightly
+      TOOLCHAIN: "nightly-2026-12-17"
     steps:
       - *checkout
 
@@ -98,12 +101,12 @@ jobs:
       - name: Install nightly rustfmt
         shell: bash
         run: |
-          rustup toolchain install nightly --profile minimal --component rustfmt
+          rustup toolchain install "${TOOLCHAIN}" --profile minimal --component rustfmt
 
       - name: Check formatting
         shell: bash
         run: |
-          cargo +nightly fmt --all -- --check
+          cargo "+${TOOLCHAIN}" fmt --all -- --check
 
   cargo-test-and-report:
     name: Cargo test (and report)

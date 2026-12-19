@@ -162,6 +162,8 @@ rulesets:
               integration_id: 15368
             - context: All done
               integration_id: 15368
+            - context: Cargo deny
+              integration_id: 15368
             # The codecov checks time out often, which would block merges if they were required.
             # - context: codecov/patch
             #   integration_id: 254

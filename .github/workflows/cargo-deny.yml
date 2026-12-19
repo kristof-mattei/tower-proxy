@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+name: Cargo deny
+
+on:
+  pull_request:
+    branches:
+      - main
+
+concurrency:
+  group: "${{ github.workflow }} @ ${{ github.ref_name }}"
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  cargo-deny:
+    name: Cargo deny
+    runs-on: ubuntu-26.04
+    if: ${{ !startsWith(github.head_ref, 'release/') }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          show-progress: false
+
+      - name: Set up toolchain
+        shell: bash
+        run: |
+          rm "${HOME}/.cargo/bin/cargo-fmt"
+          rm "${HOME}/.cargo/bin/rust-analyzer"
+          rm "${HOME}/.cargo/bin/rustfmt"
+
+          rustup self update
+          rustup update
+          rustup show active-toolchain || rustup toolchain install
+          rustup show
+
+          cargo --version
+
+      - name: Install cargo-deny
+        uses: taiki-e/install-action@v2.91.4
+        with:
+          tool: cargo-deny
+
+      - name: Check the licenses of the dependencies
+        shell: bash
+        run: |
+          cargo deny --locked check licenses

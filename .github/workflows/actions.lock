@@ -10,6 +10,9 @@ workflows:
     '.github/workflows/apply-changelog-selection.yml':
         - 'actions/checkout@v7.0.1'
         - 'taiki-e/install-action@v2.91.4'
+    '.github/workflows/cargo-deny.yml':
+        - 'actions/checkout@v7.0.1'
+        - 'taiki-e/install-action@v2.91.4'
     '.github/workflows/ci.yml':
         - 'actions/attest@v4.2.2'
         - 'actions/checkout@v7.0.1'

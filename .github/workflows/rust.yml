@@ -92,7 +92,7 @@ jobs:
       fromJSON(needs.changes.outputs.rust) == true
     env:
       # must match `matchStrings` in `renovate.json`
-      TOOLCHAIN: "nightly-2026-12-21"
+      TOOLCHAIN: "nightly-2026-12-26"
     steps:
       - *checkout
 

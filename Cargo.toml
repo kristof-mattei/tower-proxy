@@ -14,9 +14,6 @@ keywords = ["integrity", "seed", "starter", "docker", "release"]
 repository = "https://github.com/kristof-mattei/rust-seed"
 include = ["crates/**", "/LICENSE", "/LICENSE-*"]
 
-[profile.release]
-trim-paths = "object"
-
 [workspace.lints.clippy]
 # don't stop from compiling / running
 all = "warn"

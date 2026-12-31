@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-action.json
+name: Install retry
+description: Install the retry program, which repeats a command until it succeeds
+
+runs:
+  using: composite
+  steps:
+    - name: Install retry
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install --no-install-recommends --yes retry

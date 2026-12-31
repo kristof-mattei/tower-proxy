@@ -640,10 +640,7 @@ jobs:
           echo "digest=${digest}" >> "${GITHUB_OUTPUT}"
 
       - name: Install retry
-        shell: bash
-        run: |
-          sudo apt-get update
-          sudo apt-get install --no-install-recommends --yes retry
+        uses: $/.github/actions/install-retry
 
       - name: Push from local registry to remote with new tags
         shell: bash

@@ -53,6 +53,9 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Install retry
+        uses: $/.github/actions/install-retry
+
       - name: Run container cleanup
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -126,6 +129,9 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install retry
+        uses: $/.github/actions/install-retry
 
       # the debs share the tag scheme of the containers, so the same script applies
       - name: Run Debian package cleanup

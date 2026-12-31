@@ -7,7 +7,6 @@ org=""
 user=""
 package_name="package"
 per_page=100
-max_attempts=3
 dry_run=false
 skip_confirmation=false
 cleanup_pr_images=true
@@ -123,6 +122,12 @@ if ! command -v jq &> /dev/null; then
     exit 1
 fi
 
+# Check if retry is installed
+if ! command -v retry &> /dev/null; then
+    echo "Error: retry is not installed" >&2
+    exit 1
+fi
+
 # Check if skopeo or docker is available for manifest inspection
 # Without manifest inspection every untagged platform-specific image looks orphaned, so refuse to run
 manifest_tool=""
@@ -137,30 +142,15 @@ fi
 
 # ========== UTILITY FUNCTIONS ==========
 
-# Run gh api, retrying transient failures with backoff
-# Only emits stdout of the last attempt, so partial output of failed attempts is discarded
-gh_api() {
-    local attempt output
-    for ((attempt = 1; attempt <= max_attempts; attempt++)); do
-        if output=$(gh api "$@"); then
-            printf '%s' "$output"
-            return 0
-        fi
-
-        if [[ "$attempt" -lt "$max_attempts" ]]; then
-            echo "Warning: gh api call failed (attempt $attempt of $max_attempts), retrying in $((attempt * 2))s..." >&2
-            sleep $((attempt * 2))
-        fi
-    done
-
-    printf '%s' "$output"
-    return 1
+# Run a command, retrying transient failures with backoff
+with_retries() {
+    retry --times 3 --delay 2,4 -- "$@" < /dev/null
 }
 
 # Get versions for a specific page
 get_versions_page() {
     local page=$1
-    gh_api \
+    with_retries gh api \
         --header "Accept: application/vnd.github+json" \
         --header "X-GitHub-Api-Version: 2022-11-28" \
         "$api_path/packages/container/$package_name/versions?per_page=$per_page&page=$page"
@@ -177,7 +167,7 @@ delete_version() {
     fi
 
     echo "Deleting version ID: $version_id ($description)"
-    if gh_api \
+    if with_retries gh api \
         --method DELETE \
         --header "Accept: application/vnd.github+json" \
         --header "X-GitHub-Api-Version: 2022-11-28" \
@@ -247,32 +237,16 @@ get_first_tag() {
     echo "$tags_json" | jq --raw-output '.[0] // empty'
 }
 
-# Fetch the raw manifest, retrying transient registry failures with backoff
-# skopeo's --retry-times does not retry a bare 500, so retry at the shell level too
+# Fetch the raw manifest
 fetch_manifest() {
     local image_ref="$1"
-    local attempt output rc
 
-    for ((attempt = 1; attempt <= max_attempts; attempt++)); do
-        rc=0
-        if [[ "$manifest_tool" == "skopeo" ]]; then
-            output=$(skopeo inspect --raw --command-timeout 70s --retry-times 5 "docker://${image_ref}") || rc=$?
-        else
-            output=$(docker buildx imagetools inspect --raw "$image_ref") || rc=$?
-        fi
-
-        if [[ "$rc" -eq 0 ]]; then
-            printf '%s' "$output"
-            return 0
-        fi
-
-        if [[ "$attempt" -lt "$max_attempts" ]]; then
-            echo "Warning: manifest inspection of $image_ref failed (attempt $attempt of $max_attempts), retrying in $((attempt * 2))s..." >&2
-            sleep $((attempt * 2))
-        fi
-    done
-
-    return 1
+    if [[ "$manifest_tool" == "skopeo" ]]; then
+        # skopeo's --retry-times does not retry a bare 500
+        with_retries skopeo inspect --raw --command-timeout 70s --retry-times 5 "docker://${image_ref}"
+    else
+        with_retries docker buildx imagetools inspect --raw "$image_ref"
+    fi
 }
 
 # Fetch manifest and extract referenced digests (for multi-platform images)
